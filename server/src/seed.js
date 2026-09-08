@@ -12,70 +12,70 @@ import { hojeISO, somarDias } from './lib/time.js';
 
 const SERVICOS = [
   // nome, categoria, duracao, preco, icone, descricao, destaque
-  ['Corte Social',            'CABELO', 40,  45, 'tesoura',  'Classico na tesoura, maquina nas laterais e acabamento na navalha.', 0],
-  ['Degrade / Fade',          'CABELO', 45,  50, 'degrade',  'Transicao suave da maquina, do zero ao comprimento do topo.', 1],
-  ['Low Fade',                'CABELO', 45,  50, 'degrade',  'Degrade que comeca baixo, proximo a orelha. Discreto e versatil.', 0],
-  ['Mid Fade',                'CABELO', 45,  52, 'degrade',  'Degrade na altura media da cabeca — o mais pedido da casa.', 1],
-  ['High Fade',               'CABELO', 45,  55, 'degrade',  'Degrade alto, contraste forte com o topo.', 0],
-  ['Undercut',                'CABELO', 40,  50, 'navalha',  'Laterais raspadas sem transicao, topo comprido.', 0],
-  ['Corte na Maquina',        'CABELO', 25,  35, 'maquina',  'Um pentes so, rapido e uniforme. Ideal para manutencao.', 0],
-  ['Corte Infantil',          'CABELO', 30,  40, 'crianca',  'Ate 10 anos, com paciencia e cadeirinha.', 0],
+  ['Corte Social',            'CABELO', 40,  45, 'tesoura',  'Clássico na tesoura, máquina nas laterais e acabamento na navalha.', 0],
+  ['Degradê / Fade',          'CABELO', 45,  50, 'degrade',  'Transição suave da máquina, do zero ao comprimento do topo.', 1],
+  ['Low Fade',                'CABELO', 45,  50, 'degrade',  'Degradê que começa baixo, próximo à orelha. Discreto e versátil.', 0],
+  ['Mid Fade',                'CABELO', 45,  52, 'degrade',  'Degradê na altura média da cabeça — o mais pedido da casa.', 1],
+  ['High Fade',               'CABELO', 45,  55, 'degrade',  'Degradê alto, contraste forte com o topo.', 0],
+  ['Undercut',                'CABELO', 40,  50, 'navalha',  'Laterais raspadas sem transição, topo comprido.', 0],
+  ['Corte na Máquina',        'CABELO', 25,  35, 'maquina',  'Um pente só, rápido e uniforme. Ideal para manutenção.', 0],
+  ['Corte Infantil',          'CABELO', 30,  40, 'crianca',  'Até 10 anos, com paciência e cadeirinha.', 0],
   ['Corte Navalhado',         'CABELO', 50,  60, 'navalha',  'Acabamento inteiro na navalha, contorno bem marcado.', 0],
-  ['Freestyle / Desenho',     'EXTRA',  20,  25, 'raio',     'Desenho ou risco personalizado feito na maquina.', 0],
-  ['Barba Simples',           'BARBA',  20,  30, 'barba',    'Aparo, contorno e finalizacao.', 0],
-  ['Barba Terapia',           'BARBA',  35,  45, 'toalha',   'Toalha quente, oleo, navalha e balm pos-barba.', 1],
+  ['Freestyle / Desenho',     'EXTRA',  20,  25, 'raio',     'Desenho ou risco personalizado feito na máquina.', 0],
+  ['Barba Simples',           'BARBA',  20,  30, 'barba',    'Aparo, contorno e finalização.', 0],
+  ['Barba Terapia',           'BARBA',  35,  45, 'toalha',   'Toalha quente, óleo, navalha e balm pós-barba.', 1],
   ['Bigode',                  'BARBA',  15,  20, 'bigode',   'Aparo e modelagem do bigode.', 0],
   ['Corte + Barba',           'COMBO',  70,  80, 'combo',    'O combo da casa: corte completo e barba terapia.', 1],
   ['Corte + Barba + Sobrancelha', 'COMBO', 80, 95, 'combo',  'Pacote completo de visagismo masculino.', 0],
   ['Sobrancelha na Navalha',  'EXTRA',  10,  20, 'sobrancelha', 'Limpeza e alinhamento do desenho.', 0],
-  ['Pigmentacao / Camuflagem','QUIMICA',30,  40, 'spray',    'Disfarca falhas na barba ou no cabelo.', 0],
-  ['Luzes / Nevou',           'QUIMICA',90, 120, 'pincel',   'Mechas descoloridas com toucas ou papel.', 0],
-  ['Platinado Global',        'QUIMICA',120,150, 'pincel',   'Descoloracao completa com matizacao.', 0],
+  ['Pigmentação / Camuflagem','QUIMICA',30,  40, 'spray',    'Disfarça falhas na barba ou no cabelo.', 0],
+  ['Luzes / Nevou',           'QUIMICA',90, 120, 'pincel',   'Mechas descoloridas com touca ou papel.', 0],
+  ['Platinado Global',        'QUIMICA',120,150, 'pincel',   'Descoloração completa com matização.', 0],
   ['Relaxamento Capilar',     'QUIMICA',60,  90, 'gota',     'Reduz o volume e alinha os fios.', 0],
-  ['Hidratacao Capilar',      'EXTRA',  30,  45, 'gota',     'Reposicao de massa e brilho.', 0],
-  ['Limpeza de Pele',         'EXTRA',  40,  70, 'estrela',  'Esfoliacao, extracao e mascara calmante.', 0]
+  ['Hidratação Capilar',      'EXTRA',  30,  45, 'gota',     'Reposição de massa e brilho.', 0],
+  ['Limpeza de Pele',         'EXTRA',  40,  70, 'estrela',  'Esfoliação, extração e máscara calmante.', 0]
 ];
 
 const PRODUTOS = [
   // nome, categoria, preco, custo, estoque, icone, marca, cortesia, cortesia_preco, descricao
-  ['Agua Mineral 500ml',        'BEBIDA',     4,  1.5, 60, 'agua',      'Crystal',       1,  0, 'Gelada, sempre por conta da casa.'],
-  ['Cafe Expresso',             'BEBIDA',     5,  1.2, 99, 'cafe',      'Casa',          1,  0, 'Feito na hora enquanto voce espera.'],
+  ['Água Mineral 500ml',        'BEBIDA',     4,  1.5, 60, 'agua',      'Crystal',       1,  0, 'Gelada, sempre por conta da casa.'],
+  ['Café Expresso',             'BEBIDA',     5,  1.2, 99, 'cafe',      'Casa',          1,  0, 'Feito na hora enquanto você espera.'],
   ['Refrigerante Lata 350ml',   'BEBIDA',     6,  2.8, 48, 'refri',     'Coca-Cola',     1,  0, 'Lata gelada.'],
-  ['Suco Natural 300ml',        'BEBIDA',     8,  3.0, 24, 'suco',      'Casa',          1,  4, 'Laranja ou maracuja.'],
-  ['Energetico 250ml',          'BEBIDA',    12,  6.0, 36, 'energetico','Red Bull',      1,  6, 'Para o corte pos-expediente.'],
-  ['Cerveja Long Neck',         'BEBIDA',    10,  4.5, 40, 'cerveja',   'Heineken',      1,  8, 'Servida apos as 12h.'],
+  ['Suco Natural 300ml',        'BEBIDA',     8,  3.0, 24, 'suco',      'Casa',          1,  4, 'Laranja ou maracujá.'],
+  ['Energético 250ml',          'BEBIDA',    12,  6.0, 36, 'energetico','Red Bull',      1,  6, 'Para o corte pós-expediente.'],
+  ['Cerveja Long Neck',         'BEBIDA',    10,  4.5, 40, 'cerveja',   'Heineken',      1,  8, 'Servida após as 12h.'],
   ['Whisky Dose 50ml',          'BEBIDA',    18,  7.0, 20, 'whisky',    'Red Label',     1, 12, 'Dose para acompanhar a barba terapia.'],
 
-  ['Pomada Modeladora Matte 120g','POMADA',  45, 22.0, 18, 'pomada',    'Don Alcides',   0,  0, 'Fixacao forte, acabamento seco e natural.'],
-  ['Pomada Efeito Teia 150g',   'POMADA',    55, 27.0, 12, 'pomada',    'QOD Barber',    0,  0, 'Alta definicao, ideal para topetes.'],
-  ['Cera Modeladora 100g',      'POMADA',    40, 19.0, 15, 'cera',      'Bendito',       0,  0, 'Brilho medio e reaplicavel.'],
-  ['Gel Fixador 250g',          'POMADA',    25, 10.0, 20, 'gel',       'Bozzano',       0,  0, 'Fixacao classica com brilho.'],
+  ['Pomada Modeladora Matte 120g','POMADA',  45, 22.0, 18, 'pomada',    'Don Alcides',   0,  0, 'Fixação forte, acabamento seco e natural.'],
+  ['Pomada Efeito Teia 150g',   'POMADA',    55, 27.0, 12, 'pomada',    'QOD Barber',    0,  0, 'Alta definição, ideal para topetes.'],
+  ['Cera Modeladora 100g',      'POMADA',    40, 19.0, 15, 'cera',      'Bendito',       0,  0, 'Brilho médio e reaplicável.'],
+  ['Gel Fixador 250g',          'POMADA',    25, 10.0, 20, 'gel',       'Bozzano',       0,  0, 'Fixação clássica com brilho.'],
 
-  ['Creme de Barbear 200g',     'CREME',     35, 16.0, 16, 'creme',     'Barba Forte',   0,  0, 'Deslize suave, evita irritacao.'],
-  ['Balm Pos-Barba 100ml',      'CREME',     45, 21.0, 14, 'balm',      'Barba de Respeito', 0, 0, 'Acalma a pele e hidrata os fios.'],
-  ['Oleo para Barba 30ml',      'CREME',     50, 23.0, 18, 'oleo',      'Viking',        0,  0, 'Amacia, perfuma e controla o frizz.'],
-  ['Creme Hidratante Capilar 250g','CREME',  38, 17.0, 12, 'creme',     'Lola',          0,  0, 'Nutricao para cabelos quimicamente tratados.'],
+  ['Creme de Barbear 200g',     'CREME',     35, 16.0, 16, 'creme',     'Barba Forte',   0,  0, 'Deslize suave, evita irritação.'],
+  ['Balm Pós-Barba 100ml',      'CREME',     45, 21.0, 14, 'balm',      'Barba de Respeito', 0, 0, 'Acalma a pele e hidrata os fios.'],
+  ['Óleo para Barba 30ml',      'CREME',     50, 23.0, 18, 'oleo',      'Viking',        0,  0, 'Amacia, perfuma e controla o frizz.'],
+  ['Creme Hidratante Capilar 250g','CREME',  38, 17.0, 12, 'creme',     'Lola',          0,  0, 'Nutrição para cabelos quimicamente tratados.'],
 
-  ['Shampoo Anticaspa 300ml',   'SHAMPOO',   45, 20.0, 20, 'shampoo',   'Clear Men',     0,  0, 'Controla oleosidade e descamacao.'],
+  ['Shampoo Anticaspa 300ml',   'SHAMPOO',   45, 20.0, 20, 'shampoo',   'Clear Men',     0,  0, 'Controla oleosidade e descamação.'],
   ['Shampoo para Barba 140ml',  'SHAMPOO',   42, 19.0, 16, 'shampoo',   'Viking',        0,  0, 'Limpa sem ressecar os fios da barba.'],
-  ['Shampoo Matizador 250ml',   'SHAMPOO',   55, 26.0, 10, 'shampoo',   'Truss',         0,  0, 'Mantem o loiro sem fundo amarelado.'],
+  ['Shampoo Matizador 250ml',   'SHAMPOO',   55, 26.0, 10, 'shampoo',   'Truss',         0,  0, 'Mantém o loiro sem fundo amarelado.'],
   ['Condicionador Masculino 300ml','SHAMPOO',40, 18.0, 14, 'shampoo',   'Lola',          0,  0, 'Finaliza a lavagem e facilita o penteado.'],
 
-  ['Perfume Amadeirado 100ml',  'PERFUME',  120, 58.0, 10, 'perfume',   'Malbec',        0,  0, 'Saida citrica, fundo amadeirado.'],
+  ['Perfume Amadeirado 100ml',  'PERFUME',  120, 58.0, 10, 'perfume',   'Malbec',        0,  0, 'Saída cítrica, fundo amadeirado.'],
   ['Body Splash Refrescante 200ml','PERFUME',60, 28.0, 12, 'perfume',   'Quem Disse Berenice', 0, 0, 'Toque leve para o dia a dia.'],
-  ['Colonia Pos-Barba 100ml',   'PERFUME',   70, 32.0, 12, 'perfume',   'Old Spice',     0,  0, 'Adstringente e perfumada.'],
+  ['Colônia Pós-Barba 100ml',   'PERFUME',   70, 32.0, 12, 'perfume',   'Old Spice',     0,  0, 'Adstringente e perfumada.'],
 
-  ['Pente de Madeira',          'ACESSORIO', 25, 10.0, 25, 'pente',     'Barber Shop',   0,  0, 'Antiestatico, dentes largos.'],
+  ['Pente de Madeira',          'ACESSORIO', 25, 10.0, 25, 'pente',     'Barber Shop',   0,  0, 'Antiestático, dentes largos.'],
   ['Escova de Barba',           'ACESSORIO', 35, 15.0, 18, 'escova',    'Viking',        0,  0, 'Cerdas de javali para alinhar os fios.'],
-  ['Kit Barba Completo',        'ACESSORIO',150, 78.0,  8, 'kit',       'Barba Forte',   0,  0, 'Shampoo, balm, oleo e pente em estojo.'],
-  ['Navalhete Descartavel',     'ACESSORIO',  8,  2.5, 50, 'navalha',   'Derby',         0,  0, 'Lamina avulsa para levar pra casa.']
+  ['Kit Barba Completo',        'ACESSORIO',150, 78.0,  8, 'kit',       'Barba Forte',   0,  0, 'Shampoo, balm, óleo e pente em estojo.'],
+  ['Navalhete Descartável',     'ACESSORIO',  8,  2.5, 50, 'navalha',   'Derby',         0,  0, 'Lâmina avulsa para levar pra casa.']
 ];
 
 const BARBEIROS = [
-  { nome: 'Ricardo Alves',  apelido: 'Ricardo',  cor: '#c9a227', foto: '💈', comissao: 55, telefone: '11988880001', bio: 'Dono da casa. Especialista em degrade e navalha.' },
+  { nome: 'Ricardo Alves',  apelido: 'Ricardo',  cor: '#c9a227', foto: '💈', comissao: 55, telefone: '11988880001', bio: 'Dono da casa. Especialista em degradê e navalha.' },
   { nome: 'Bruno Tavares',  apelido: 'Bruninho', cor: '#38bdf8', foto: '✂️', comissao: 50, telefone: '11988880002', bio: 'Freestyle, desenhos e cortes infantis.' },
   { nome: 'Diego Martins',  apelido: 'Diego',    cor: '#f97316', foto: '🪒', comissao: 50, telefone: '11988880003', bio: 'Barba terapia e visagismo masculino.' },
-  { nome: 'Anderson Luz',   apelido: 'Andy',     cor: '#a78bfa', foto: '🎨', comissao: 45, telefone: '11988880004', bio: 'Quimica: platinado, luzes e matizacao.' }
+  { nome: 'Anderson Luz',   apelido: 'Andy',     cor: '#a78bfa', foto: '🎨', comissao: 45, telefone: '11988880004', bio: 'Química: platinado, luzes e matização.' }
 ];
 
 const EXPEDIENTE_PADRAO = [
@@ -104,7 +104,7 @@ function semear() {
     ...DEFAULT_CONFIG,
     nome: 'BarberSync',
     slogan: 'Corte, barba e cortesia — tudo no mesmo lugar',
-    endereco: 'Av. Paulista, 1000 - Bela Vista, Sao Paulo/SP',
+    endereco: 'Av. Paulista, 1000 - Bela Vista, São Paulo/SP',
     telefone: '(11) 3000-1234',
     instagram: '@barbersync'
   });
@@ -116,10 +116,10 @@ function semear() {
 
   const cliente = db
     .prepare("INSERT INTO users (nome, email, telefone, senha_hash, papel) VALUES (?, ?, ?, ?, 'CLIENTE')")
-    .run('Joao Pedro Silva', 'joao@email.com', '11977770000', hashSenha('cliente123')).lastInsertRowid;
+    .run('João Pedro Silva', 'joao@email.com', '11977770000', hashSenha('cliente123')).lastInsertRowid;
 
   db.prepare("INSERT INTO users (nome, telefone, senha_hash, papel) VALUES (?, ?, ?, 'CLIENTE')")
-    .run('Marcos Vinicius', '11966660000', hashSenha('cliente123'));
+    .run('Marcos Vinícius', '11966660000', hashSenha('cliente123'));
   db.prepare("INSERT INTO users (nome, telefone, senha_hash, papel) VALUES (?, ?, ?, 'CLIENTE')")
     .run('Felipe Andrade', '11955550000', hashSenha('cliente123'));
 
@@ -187,11 +187,11 @@ function semear() {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
   const demo = [
-    [cliente, 'Joao Pedro Silva', '11977770000', barbeiroIds[1], servicoIds[3],  `${hoje}T10:00`, `${hoje}T10:45`, 'CONFIRMADO', 52, 'CLIENTE'],
-    [null,    'Cliente do balcao', null,          barbeiroIds[2], servicoIds[11], `${hoje}T11:00`, `${hoje}T11:35`, 'CONFIRMADO', 45, 'BALCAO'],
-    [cliente, 'Joao Pedro Silva', '11977770000', barbeiroIds[0], servicoIds[13], `${somarDias(hoje, -7)}T15:00`, `${somarDias(hoje, -7)}T16:10`, 'CONCLUIDO', 88, 'CLIENTE'],
-    [null,    'Marcos Vinicius',  '11966660000', barbeiroIds[1], servicoIds[1],  `${somarDias(hoje, -3)}T09:30`, `${somarDias(hoje, -3)}T10:15`, 'CONCLUIDO', 50, 'BALCAO'],
-    [cliente, 'Joao Pedro Silva', '11977770000', barbeiroIds[3], servicoIds[18], `${somarDias(hoje, 2)}T14:00`, `${somarDias(hoje, 2)}T16:00`, 'CONFIRMADO', 150, 'CLIENTE']
+    [cliente, 'João Pedro Silva', '11977770000', barbeiroIds[1], servicoIds[3],  `${hoje}T10:00`, `${hoje}T10:45`, 'CONFIRMADO', 52, 'CLIENTE'],
+    [null,    'Cliente do balcão', null,          barbeiroIds[2], servicoIds[11], `${hoje}T11:00`, `${hoje}T11:35`, 'CONFIRMADO', 45, 'BALCAO'],
+    [cliente, 'João Pedro Silva', '11977770000', barbeiroIds[0], servicoIds[13], `${somarDias(hoje, -7)}T15:00`, `${somarDias(hoje, -7)}T16:10`, 'CONCLUIDO', 88, 'CLIENTE'],
+    [null,    'Marcos Vinícius',  '11966660000', barbeiroIds[1], servicoIds[1],  `${somarDias(hoje, -3)}T09:30`, `${somarDias(hoje, -3)}T10:15`, 'CONCLUIDO', 50, 'BALCAO'],
+    [cliente, 'João Pedro Silva', '11977770000', barbeiroIds[3], servicoIds[18], `${somarDias(hoje, 2)}T14:00`, `${somarDias(hoje, 2)}T16:00`, 'CONFIRMADO', 150, 'CLIENTE']
   ];
   for (const d of demo) insAgend.run(...d);
 

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Identidade BarberSync: grafite profundo + dourado de barbearia.
+   Cores fortes e consistentes para que cada area seja reconhecida de relance. */
+@theme {
+  --color-carvao-950: #0a0c0f;
+  --color-carvao-900: #0e1013;
+  --color-carvao-850: #14171c;
+  --color-carvao-800: #1a1e25;
+  --color-carvao-700: #262b34;
+  --color-carvao-600: #3a414d;
+
+  --color-ouro-400: #e6c15c;
+  --color-ouro-500: #d4a537;
+  --color-ouro-600: #b3892a;
+
+  --font-titulo: "Bebas Neue", "Oswald", "Impact", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-carvao-900);
+  color: #e8eaed;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faixa de barbeiro no topo da aplicacao — assinatura visual do sistema. */
+.faixa-barbeiro {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-ouro-500) 0 10px,
+    #ffffff 10px 20px,
+    #c62828 20px 30px,
+    #ffffff 30px 40px
+  );
+}
+
+.rolagem-fina::-webkit-scrollbar { height: 6px; width: 6px; }
+.rolagem-fina::-webkit-scrollbar-thumb { background: var(--color-carvao-600); border-radius: 999px; }
+.rolagem-fina::-webkit-scrollbar-track { background: transparent; }
+
+/* Esconde as setas dos inputs numericos para o campo de preco ficar limpo. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+@keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.surgir { animation: surgir .18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .surgir { animation: none; }
+}

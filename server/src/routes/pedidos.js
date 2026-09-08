@@ -76,7 +76,7 @@ rotasPedidos.post('/', exigir(), (req, res) => {
         )
         .run(
           gestao ? null : req.user.id,
-          gestao ? (d.cliente_nome || 'Venda de balcao') : req.user.nome,
+          gestao ? (d.cliente_nome || 'Venda de balcão') : req.user.nome,
           d.barbeiro_id ?? null,
           d.agendamento_id ?? null,
           total,

@@ -195,7 +195,7 @@ rotasAgendamentos.post('/', exigir(), (req, res) => {
     return res.status(400).json({ erro: `Voce pode escolher ate ${limite} cortesia(s) gratis por atendimento.` });
   }
 
-  const clienteNome = gestao ? (d.cliente_nome?.trim() || 'Cliente do balcao') : req.user.nome;
+  const clienteNome = gestao ? (d.cliente_nome?.trim() || 'Cliente do balcão') : req.user.nome;
   const clienteTel = gestao ? (d.cliente_tel?.trim() || null) : req.user.telefone;
 
   try {
