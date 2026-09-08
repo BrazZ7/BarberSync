@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { DIAS_SEMANA, dinheiro } from '../../lib/formato';
-import { icone } from '../../lib/icones';
+import { Icone, TRACOS_BARBEIRO } from '../../lib/icones';
 import {
   Alternar, Avatar, Aviso, Botao, Campo, Cartao, Carregando, Etiqueta,
   Modal, Titulo, cx
@@ -10,7 +10,6 @@ import {
 import type { Barbeiro, DiaExpediente, Servico } from '../../lib/tipos';
 
 const CORES = ['#c9a227', '#38bdf8', '#f97316', '#a78bfa', '#34d399', '#f472b6', '#facc15', '#60a5fa'];
-const FOTOS = ['💈', '✂️', '🪒', '🎨', '🔥', '⚡', '👑', '🧔'];
 
 export function Barbeiros() {
   const { usuario } = useAuth();
@@ -65,9 +64,9 @@ export function Barbeiros() {
                     </div>
                     {b.bio && <p className="mt-1 line-clamp-2 text-xs text-zinc-500">{b.bio}</p>}
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      <Etiqueta className="border-carvao-600 text-zinc-400">✂️ {b.servicos.length} serviços</Etiqueta>
-                      <Etiqueta className="border-carvao-600 text-zinc-400">📅 {diasAbertos.length} dias/semana</Etiqueta>
-                      <Etiqueta className="border-carvao-600 text-zinc-400">💰 {b.comissao_pct}% comissão</Etiqueta>
+                      <Etiqueta className="border-white/15 text-zinc-400"><Icone nome="tesoura" tam={12} /> {b.servicos.length} serviços</Etiqueta>
+                      <Etiqueta className="border-white/15 text-zinc-400"><Icone nome="calendario" tam={12} /> {diasAbertos.length} dias/semana</Etiqueta>
+                      <Etiqueta className="border-white/15 text-zinc-400"><Icone nome="moeda" tam={12} /> {b.comissao_pct}% comissão</Etiqueta>
                     </div>
                   </div>
                 </div>
@@ -115,7 +114,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
     setErro('');
     setForm(barbeiro
       ? { ...barbeiro, apelido: barbeiro.apelido ?? '', bio: barbeiro.bio ?? '' }
-      : { nome: '', apelido: '', bio: '', foto: '💈', cor: CORES[0], comissao_pct: 50, ativo: true, telefone: '', senha: '' });
+      : { nome: '', apelido: '', bio: '', foto: 'poste', cor: CORES[0], comissao_pct: 50, ativo: true, telefone: '', senha: '' });
 
     const mapa: Record<number, { preco: string; duracao: string }> = {};
     for (const s of barbeiro?.servicos ?? []) {
@@ -203,7 +202,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
       largura="max-w-2xl"
     >
       {abas.length > 1 && (
-        <div className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-carvao-700 bg-carvao-850 p-1">
+        <div className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md p-1">
           {abas.map(([v, r]) => (
             <button
               key={v}
@@ -233,11 +232,11 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
           <div>
             <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-zinc-400">Ícone</span>
             <div className="flex flex-wrap gap-2">
-              {FOTOS.map((f) => (
+              {TRACOS_BARBEIRO.map((f) => (
                 <button key={f} type="button" onClick={() => setForm({ ...form, foto: f })}
                   className={cx(
                     'h-11 w-11 rounded-xl border text-xl transition-colors',
-                    form.foto === f ? 'border-ouro-500 bg-ouro-500/15' : 'border-carvao-700 hover:border-carvao-600'
+                    form.foto === f ? 'border-ouro-500 bg-ouro-500/15' : 'border-white/10 hover:border-white/18'
                   )}>
                   {f}
                 </button>
@@ -264,7 +263,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
             value={form.comissao_pct ?? 50} onChange={(e) => setForm({ ...form, comissao_pct: e.target.value })} />
 
           {!barbeiro && (
-            <div className="space-y-4 rounded-xl border border-carvao-700 bg-carvao-850 p-4">
+            <div className="space-y-4 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md p-4">
               <p className="text-sm text-zinc-300">Criar login para ele acessar a própria agenda (opcional)</p>
               <Campo rotulo="Telefone" inputMode="tel" placeholder="(11) 99999-0000"
                 value={form.telefone ?? ''} onChange={(e) => setForm({ ...form, telefone: e.target.value })} />
@@ -293,7 +292,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
               return (
                 <div key={s.id} className={cx(
                   'rounded-xl border p-3 transition-colors',
-                  marcado ? 'border-ouro-500/50 bg-ouro-500/[0.07]' : 'border-carvao-700 bg-carvao-850'
+                  marcado ? 'border-ouro-500/50 bg-ouro-500/[0.07]' : 'border-white/10 bg-white/[.04] backdrop-blur-md'
                 )}>
                   <label className="flex cursor-pointer items-center gap-3">
                     <input
@@ -309,7 +308,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
                       }}
                       className="h-4 w-4 accent-[#d4a537]"
                     />
-                    <span className="text-lg" aria-hidden>{icone(s.icone)}</span>
+                    <Icone nome={s.icone} tam={19} className="shrink-0 text-ouro-400" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium text-zinc-100">{s.nome}</span>
                       <span className="block text-xs text-zinc-500">
@@ -353,7 +352,7 @@ function ModalBarbeiro({ barbeiro, aberto, aba, setAba, servicos, aoFechar, aoSa
           {expediente.map((dia, i) => (
             <div key={dia.dia_semana} className={cx(
               'rounded-xl border p-3',
-              dia.aberto ? 'border-carvao-700 bg-carvao-850' : 'border-carvao-800 bg-carvao-900'
+              dia.aberto ? 'border-white/10 bg-white/[.04] backdrop-blur-md' : 'border-white/8 bg-black/25'
             )}>
               <label className="flex cursor-pointer items-center gap-3">
                 <input

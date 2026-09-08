@@ -1,61 +1,232 @@
 @import "tailwindcss";
 
-/* Identidade BarberSync: grafite profundo + dourado de barbearia.
-   Cores fortes e consistentes para que cada area seja reconhecida de relance. */
+/* ==========================================================================
+   BarberSync — parlor noturno
+
+   Um único mundo visual: o preto quente de uma barbearia fechando à noite,
+   latão nas máquinas e no poste, aço frio da navalha nos dados. As superfícies
+   são de vidro sobre um ambiente vivo — nada é sólido, nada é chapado.
+   ========================================================================== */
+
 @theme {
-  --color-carvao-950: #0a0c0f;
-  --color-carvao-900: #0e1013;
-  --color-carvao-850: #14171c;
-  --color-carvao-800: #1a1e25;
-  --color-carvao-700: #262b34;
-  --color-carvao-600: #3a414d;
+  /* Breu: preto com viés quente, escolhido — não um cinza herdado. */
+  --color-carvao-950: #07080a;
+  --color-carvao-900: #0b0d10;
+  --color-carvao-850: #101318;
+  --color-carvao-800: #161a20;
+  --color-carvao-700: #232830;
+  --color-carvao-600: #39414d;
 
-  --color-ouro-400: #e6c15c;
-  --color-ouro-500: #d4a537;
-  --color-ouro-600: #b3892a;
+  /* Latão: o metal do poste, não um dourado de banner. */
+  --color-ouro-400: #f0d795;
+  --color-ouro-500: #c9a24a;
+  --color-ouro-600: #9d7a2e;
 
-  --font-titulo: "Bebas Neue", "Oswald", "Impact", system-ui, sans-serif;
+  /* Aço: o brilho frio da lâmina, para apoios e dados. */
+  --color-aco-200: #d3dae4;
+  --color-aco-400: #8b97a8;
+  --color-aco-600: #5b6675;
+
+  --font-serifa: "Bodoni Moda", Georgia, serif;
+  --font-corpo: Archivo, ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: dark;
+  --vidro-face: linear-gradient(160deg, rgba(255,255,255,.062), rgba(255,255,255,.018));
+  --vidro-borda: rgba(255,255,255,.10);
+  --vidro-luz: inset 0 1px 0 rgba(255,255,255,.16);
+  --vidro-sombra: 0 18px 40px -22px rgba(0,0,0,.9);
 }
 
-html, body, #root {
-  min-height: 100%;
-}
+html { scroll-behavior: smooth; }
+html, body, #root { min-height: 100%; }
 
 body {
   margin: 0;
-  background: var(--color-carvao-900);
-  color: #e8eaed;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #07080a;
+  color: #ece9e4;
+  font-family: Archivo, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Faixa de barbeiro no topo da aplicacao — assinatura visual do sistema. */
-.faixa-barbeiro {
+h1, h2, .serifa {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+.versal { text-transform: uppercase; letter-spacing: .14em; font-size: .68rem; font-weight: 600; }
+
+/* ---- Ambiente: o que o vidro tem para refratar --------------------------- */
+.ambiente {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 40rem at 12% -8%, rgba(201,162,74,.16), transparent 60%),
+    radial-gradient(55rem 38rem at 92% 8%, rgba(120,150,190,.10), transparent 62%),
+    radial-gradient(60rem 46rem at 50% 108%, rgba(201,162,74,.07), transparent 60%),
+    #07080a;
+}
+/* Grão fino: tira o aspecto plástico do degradê. */
+.ambiente::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)' opacity='.32'/%3E%3C/svg%3E");
+}
+.acima { position: relative; z-index: 1; }
+
+/* ---- Vidro --------------------------------------------------------------- */
+.vidro {
+  background: var(--vidro-face);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-luz), var(--vidro-sombra);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.vidro-leve {
+  background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border: 1px solid rgba(255,255,255,.07);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+.vidro-fixo {
+  background: rgba(9,11,14,.62);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+.vidro-latao {
+  background: linear-gradient(160deg, rgba(201,162,74,.20), rgba(201,162,74,.05));
+  border: 1px solid rgba(201,162,74,.34);
+  box-shadow: inset 0 1px 0 rgba(240,215,149,.28), 0 18px 40px -24px rgba(201,162,74,.5);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+/* O vidro acende na borda quando a pessoa chega perto. */
+.vidro-toque { transition: border-color .25s, transform .25s, box-shadow .25s; }
+.vidro-toque:hover { border-color: rgba(201,162,74,.45); transform: translateY(-2px); }
+.vidro-toque:active { transform: translateY(0); }
+
+/* ---- Poste de barbeiro: a assinatura da casa ----------------------------- */
+.poste {
   background: repeating-linear-gradient(
-    -45deg,
-    var(--color-ouro-500) 0 10px,
-    #ffffff 10px 20px,
-    #c62828 20px 30px,
-    #ffffff 30px 40px
-  );
+    115deg,
+    #c9a24a 0 12px, #f4f1ec 12px 24px, #8f2f2f 24px 36px, #f4f1ec 36px 48px);
+  background-size: 200% 100%;
+  animation: girar-poste 2.6s linear infinite;
+}
+/* O gradiente por cima devolve o volume do cilindro de vidro. */
+.poste::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(255,255,255,.34) 42%, rgba(0,0,0,.5));
+  mix-blend-mode: overlay;
+}
+.poste-v { background-size: 100% 200%; animation-name: girar-poste-v; }
+@keyframes girar-poste { to { background-position: -200% 0; } }
+@keyframes girar-poste-v { to { background-position: 0 200%; } }
+
+/* ---- Brilho de lâmina: a luz correndo no aço ----------------------------- */
+.lamina { position: relative; overflow: hidden; isolation: isolate; }
+.lamina::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+.lamina:hover::after {
+  transition: transform .75s cubic-bezier(.2,.7,.3,1);
+  transform: translateX(115%);
 }
 
+/* ---- Fio de navalha: divisor que corta a seção --------------------------- */
+.fio {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgba(201,162,74,.55), transparent);
+}
+
+/* ---- Rolagem interativa -------------------------------------------------- */
+/* Onde houver suporte, as seções entram conforme a página rola. Sem suporte,
+   tudo já está visível — nada fica preso esperando um observador. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revela {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+    .desliza-lam {
+      animation: cortar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+@keyframes revelar { from { opacity: .62; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes cortar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Barra de progresso da leitura, nas cores do poste. */
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 60;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--avanco, 0));
+  background: linear-gradient(90deg, #8f2f2f, #c9a24a 45%, #f4f1ec);
+  box-shadow: 0 0 18px rgba(201,162,74,.55);
+}
+
+/* ---- Vapor da toalha quente: só na abertura ------------------------------ */
+.vapor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .5; }
+.vapor span {
+  position: absolute;
+  bottom: -30%;
+  width: 42%;
+  height: 130%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201,162,74,.16), transparent 70%);
+  filter: blur(28px);
+  animation: subir 13s ease-in-out infinite;
+}
+.vapor span:nth-child(2) { left: 38%; animation-delay: -4.5s; animation-duration: 17s; }
+.vapor span:nth-child(3) { left: 68%; animation-delay: -9s; animation-duration: 15s; }
+@keyframes subir {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: .35; }
+  50%      { transform: translate(6%, -12%) scale(1.14); opacity: .7; }
+}
+
+/* ---- Detalhes ------------------------------------------------------------ */
 .rolagem-fina::-webkit-scrollbar { height: 6px; width: 6px; }
-.rolagem-fina::-webkit-scrollbar-thumb { background: var(--color-carvao-600); border-radius: 999px; }
+.rolagem-fina::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 999px; }
 .rolagem-fina::-webkit-scrollbar-track { background: transparent; }
 
-/* Esconde as setas dos inputs numericos para o campo de preco ficar limpo. */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { -moz-appearance: textfield; }
+input[type="date"], input[type="time"] { color-scheme: dark; }
+select option { background: #101318; color: #ece9e4; }
 
-@keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.surgir { animation: surgir .18s ease-out both; }
+:focus-visible { outline: 2px solid #f0d795; outline-offset: 2px; border-radius: 4px; }
+
+@keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.surgir { animation: surgir .22s cubic-bezier(.2,.7,.3,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .surgir { animation: none; }
+  html { scroll-behavior: auto; }
+  .surgir, .poste, .vapor span { animation: none; }
+  .lamina::after { display: none; }
 }

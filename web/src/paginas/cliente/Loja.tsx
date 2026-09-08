@@ -4,7 +4,7 @@ import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useCarrinho } from '../../lib/carrinho';
 import { dinheiro } from '../../lib/formato';
-import { CATEGORIAS_PRODUTO, PAGAMENTOS, icone } from '../../lib/icones';
+import { CATEGORIAS_PRODUTO, PAGAMENTOS, Icone } from '../../lib/icones';
 import { Aviso, Botao, Campo, Cartao, Carregando, Etiqueta, Modal, Selecao, Vazio, cx } from '../../componentes/ui';
 import type { Pedido, Produto } from '../../lib/tipos';
 
@@ -75,14 +75,14 @@ export function Loja() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <Campo
           className="flex-1"
-          placeholder="🔎 Buscar produto ou marca..."
+          placeholder="Buscar produto ou marca..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
       </div>
 
       <div className="rolagem-fina -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
-        {[{ valor: 'TODOS', rotulo: 'Tudo', emoji: '🛍️' }, ...categoriasComItens].map((c) => (
+        {[{ valor: 'TODOS', rotulo: 'Tudo', traco: 'poste' }, ...categoriasComItens].map((c) => (
           <button
             key={c.valor}
             onClick={() => setCategoria(c.valor)}
@@ -90,10 +90,10 @@ export function Loja() {
               'shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
               categoria === c.valor
                 ? 'border-ouro-500 bg-ouro-500/15 text-ouro-400'
-                : 'border-carvao-700 text-zinc-400 hover:border-carvao-600'
+                : 'border-white/10 text-zinc-400 hover:border-white/18'
             )}
           >
-            <span aria-hidden>{c.emoji}</span> {c.rotulo}
+            <Icone nome={c.traco} tam={15} /> {c.rotulo}
           </button>
         ))}
       </div>
@@ -101,7 +101,7 @@ export function Loja() {
       <Aviso>{erro}</Aviso>
 
       {filtrados.length === 0 ? (
-        <Vazio emoji="🔍" titulo="Nada encontrado" descricao="Tente outra busca ou outra categoria." />
+        <Vazio traco="busca" titulo="Nada encontrado" descricao="Tente outra busca ou outra categoria." />
       ) : (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {filtrados.map((p) => {
@@ -109,7 +109,7 @@ export function Loja() {
             return (
               <Cartao key={p.id} className="flex flex-col p-4">
                 <div className="mb-2 flex items-start justify-between">
-                  <span className="text-3xl" aria-hidden>{icone(p.icone)}</span>
+                  <Icone nome={p.icone} tam={28} className="mt-0.5 shrink-0 text-ouro-400" />
                   {p.esgotado
                     ? <Etiqueta className="border-rose-500/30 bg-rose-500/10 text-rose-300">Esgotado</Etiqueta>
                     : p.estoque <= 3 && <Etiqueta className="border-amber-500/30 bg-amber-500/10 text-amber-300">Últimas {p.estoque}</Etiqueta>}
@@ -125,14 +125,14 @@ export function Loja() {
                       <button
                         aria-label={`Diminuir ${p.nome}`}
                         onClick={() => carrinho.definir(p.id, noCarrinho - 1)}
-                        className="h-9 flex-1 rounded-xl border border-carvao-700 text-zinc-200 hover:border-carvao-600"
+                        className="h-9 flex-1 rounded-xl border border-white/10 text-zinc-200 hover:border-white/18"
                       >−</button>
                       <span className="w-8 text-center text-sm font-bold text-zinc-100">{noCarrinho}</span>
                       <button
                         aria-label={`Aumentar ${p.nome}`}
                         disabled={noCarrinho >= p.estoque}
                         onClick={() => carrinho.adicionar(p)}
-                        className="h-9 flex-1 rounded-xl border border-carvao-700 text-zinc-200 hover:border-carvao-600 disabled:opacity-30"
+                        className="h-9 flex-1 rounded-xl border border-white/10 text-zinc-200 hover:border-white/18 disabled:opacity-30"
                       >+</button>
                     </div>
                   ) : (
@@ -161,7 +161,8 @@ export function Loja() {
             className="mx-auto flex w-full max-w-lg items-center justify-between gap-4 rounded-2xl bg-ouro-500 px-5 py-3.5 font-semibold text-carvao-950 shadow-xl transition-colors hover:bg-ouro-400"
           >
             <span className="flex items-center gap-2">
-              🛒 {carrinho.quantidadeTotal} {carrinho.quantidadeTotal === 1 ? 'item' : 'itens'}
+              <Icone nome="carrinho" tam={18} />
+              {carrinho.quantidadeTotal} {carrinho.quantidadeTotal === 1 ? 'item' : 'itens'}
             </span>
             <span>{dinheiro(carrinho.valorTotal)} · Ver carrinho</span>
           </button>
@@ -170,13 +171,13 @@ export function Loja() {
 
       <Modal aberto={carrinhoAberto} aoFechar={() => setCarrinhoAberto(false)} titulo="Seu carrinho">
         {carrinho.itens.length === 0 ? (
-          <Vazio emoji="🛒" titulo="Carrinho vazio" />
+          <Vazio traco="carrinho" titulo="Carrinho vazio" />
         ) : (
           <div className="space-y-4">
-            <ul className="divide-y divide-carvao-800">
+            <ul className="divide-y divide-white/8">
               {carrinho.itens.map((i) => (
                 <li key={i.produto.id} className="flex items-center gap-3 py-3">
-                  <span className="text-2xl" aria-hidden>{icone(i.produto.icone)}</span>
+                  <Icone nome={i.produto.icone} tam={23} className="shrink-0 text-ouro-400" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-zinc-100">{i.produto.nome}</p>
                     <p className="text-xs text-zinc-500">{dinheiro(i.produto.preco)} cada</p>
@@ -185,14 +186,14 @@ export function Loja() {
                     <button
                       aria-label="Diminuir"
                       onClick={() => carrinho.definir(i.produto.id, i.quantidade - 1)}
-                      className="h-8 w-8 rounded-lg border border-carvao-700 text-zinc-300"
+                      className="h-8 w-8 rounded-lg border border-white/10 text-zinc-300"
                     >−</button>
                     <span className="w-6 text-center text-sm font-semibold">{i.quantidade}</span>
                     <button
                       aria-label="Aumentar"
                       disabled={i.quantidade >= i.produto.estoque}
                       onClick={() => carrinho.adicionar(i.produto)}
-                      className="h-8 w-8 rounded-lg border border-carvao-700 text-zinc-300 disabled:opacity-30"
+                      className="h-8 w-8 rounded-lg border border-white/10 text-zinc-300 disabled:opacity-30"
                     >+</button>
                   </div>
                   <span className="w-20 text-right text-sm font-semibold text-ouro-400">
@@ -203,7 +204,7 @@ export function Loja() {
             </ul>
 
             <Selecao rotulo="Forma de pagamento" value={pagamento} onChange={(e) => setPagamento(e.target.value)}>
-              {PAGAMENTOS.map((p) => <option key={p.valor} value={p.valor}>{p.emoji} {p.rotulo}</option>)}
+              {PAGAMENTOS.map((p) => <option key={p.valor} value={p.valor}>{p.rotulo}</option>)}
             </Selecao>
 
             <div className="flex items-center justify-between rounded-xl border border-ouro-500/40 bg-ouro-500/[0.07] px-4 py-3">
@@ -226,7 +227,9 @@ export function Loja() {
       <Modal aberto={!!pedido} aoFechar={() => setPedido(null)} titulo="Pedido confirmado">
         {pedido && (
           <div className="text-center">
-            <div className="mb-4 text-5xl" aria-hidden>🎉</div>
+            <div className="vidro-latao mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-ouro-400">
+              <Icone nome="sacola" tam={28} />
+            </div>
             <p className="text-lg font-semibold text-zinc-50">Pedido #{pedido.id} registrado!</p>
             <p className="mt-2 text-sm text-zinc-400">
               Retire no balcão da barbearia. Total de {dinheiro(pedido.total)}.

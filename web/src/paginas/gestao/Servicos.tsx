@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import { dinheiro, duracaoTexto } from '../../lib/formato';
-import { CATEGORIAS_SERVICO, ICONES_DISPONIVEIS, icone } from '../../lib/icones';
+import { CATEGORIAS_SERVICO, TRACOS_SERVICO, Icone } from '../../lib/icones';
 import {
   Alternar, Aviso, Botao, Campo, Cartao, Carregando, Etiqueta,
   Modal, Selecao, Titulo, Vazio, cx
@@ -43,7 +43,7 @@ export function Servicos() {
       </Titulo>
 
       <div className="rolagem-fina -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
-        {[{ valor: 'TODOS', rotulo: 'Todos', emoji: '💈' }, ...CATEGORIAS_SERVICO].map((c) => (
+        {[{ valor: 'TODOS', rotulo: 'Todos', traco: 'poste' }, ...CATEGORIAS_SERVICO].map((c) => (
           <button
             key={c.valor}
             onClick={() => setCategoria(c.valor)}
@@ -51,10 +51,10 @@ export function Servicos() {
               'shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
               categoria === c.valor
                 ? 'border-ouro-500 bg-ouro-500/15 text-ouro-400'
-                : 'border-carvao-700 text-zinc-400 hover:border-carvao-600'
+                : 'border-white/10 text-zinc-400 hover:border-white/18'
             )}
           >
-            <span aria-hidden>{c.emoji}</span> {c.rotulo}
+            <Icone nome={c.traco} tam={15} /> {c.rotulo}
             <span className="ml-1 text-xs opacity-60">
               {c.valor === 'TODOS' ? servicos.length : servicos.filter((s) => s.categoria === c.valor).length}
             </span>
@@ -67,7 +67,7 @@ export function Servicos() {
       {carregando ? (
         <Carregando />
       ) : filtrados.length === 0 ? (
-        <Vazio emoji="✂️" titulo="Nenhum serviço nesta categoria"
+        <Vazio traco="tesoura" titulo="Nenhum serviço nesta categoria"
           acao={<Botao variante="ouro" onClick={() => setCriando(true)}>Cadastrar serviço</Botao>} />
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -78,7 +78,7 @@ export function Servicos() {
             return (
               <Cartao key={s.id} aoClicar={() => setEditando(s)} className={cx('p-4', !s.ativo && 'opacity-50')}>
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl" aria-hidden>{icone(s.icone)}</span>
+                  <Icone nome={s.icone} tam={23} className="shrink-0 text-ouro-400" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <h3 className="font-semibold text-zinc-50">{s.nome}</h3>
@@ -173,10 +173,10 @@ function ModalServico({ servico, aberto, aoFechar, aoSalvar }: {
 
         <div className="grid grid-cols-2 gap-3">
           <Selecao rotulo="Categoria" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
-            {CATEGORIAS_SERVICO.map((c) => <option key={c.valor} value={c.valor}>{c.emoji} {c.rotulo}</option>)}
+            {CATEGORIAS_SERVICO.map((c) => <option key={c.valor} value={c.valor}>{c.rotulo}</option>)}
           </Selecao>
           <Selecao rotulo="Ícone" value={form.icone} onChange={(e) => setForm({ ...form, icone: e.target.value })}>
-            {ICONES_DISPONIVEIS.map((i) => <option key={i} value={i}>{icone(i)} {i}</option>)}
+            {TRACOS_SERVICO.map((i) => <option key={i} value={i}>{i}</option>)}
           </Selecao>
         </div>
 

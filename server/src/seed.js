@@ -72,10 +72,10 @@ const PRODUTOS = [
 ];
 
 const BARBEIROS = [
-  { nome: 'Ricardo Alves',  apelido: 'Ricardo',  cor: '#c9a227', foto: '💈', comissao: 55, telefone: '11988880001', bio: 'Dono da casa. Especialista em degradê e navalha.' },
-  { nome: 'Bruno Tavares',  apelido: 'Bruninho', cor: '#38bdf8', foto: '✂️', comissao: 50, telefone: '11988880002', bio: 'Freestyle, desenhos e cortes infantis.' },
-  { nome: 'Diego Martins',  apelido: 'Diego',    cor: '#f97316', foto: '🪒', comissao: 50, telefone: '11988880003', bio: 'Barba terapia e visagismo masculino.' },
-  { nome: 'Anderson Luz',   apelido: 'Andy',     cor: '#a78bfa', foto: '🎨', comissao: 45, telefone: '11988880004', bio: 'Química: platinado, luzes e matização.' }
+  { nome: 'Ricardo Alves',  apelido: 'Ricardo',  cor: '#c9a227', foto: 'poste', comissao: 55, telefone: '11988880001', bio: 'Dono da casa. Especialista em degradê e navalha.' },
+  { nome: 'Bruno Tavares',  apelido: 'Bruninho', cor: '#38bdf8', foto: 'tesoura', comissao: 50, telefone: '11988880002', bio: 'Freestyle, desenhos e cortes infantis.' },
+  { nome: 'Diego Martins',  apelido: 'Diego',    cor: '#f97316', foto: 'navalha', comissao: 50, telefone: '11988880003', bio: 'Barba terapia e visagismo masculino.' },
+  { nome: 'Anderson Luz',   apelido: 'Andy',     cor: '#a78bfa', foto: 'pincel', comissao: 45, telefone: '11988880004', bio: 'Química: platinado, luzes e matização.' }
 ];
 
 const EXPEDIENTE_PADRAO = [

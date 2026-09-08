@@ -4,7 +4,7 @@ import { api, qs } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useConfig } from '../../lib/useConfig';
 import { dataCurta, dataExtenso, dinheiro, duracaoTexto, hojeISO, somarDias } from '../../lib/formato';
-import { CATEGORIAS_SERVICO, icone } from '../../lib/icones';
+import { CATEGORIAS_SERVICO, Icone } from '../../lib/icones';
 import { Avatar, Aviso, Botao, Cartao, Carregando, Etiqueta, cx, Vazio } from '../../componentes/ui';
 import type { Agendamento, OpcaoHorario, Produto, Servico } from '../../lib/tipos';
 
@@ -177,9 +177,9 @@ export function Agendar() {
                 'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors',
                 i < passo ? 'bg-ouro-500 text-carvao-950'
                   : i === passo ? 'bg-ouro-500/20 text-ouro-400 ring-2 ring-ouro-500'
-                  : 'bg-carvao-800 text-zinc-600'
+                  : 'bg-white/[.07] text-zinc-600'
               )}>
-                {i < passo ? '✓' : i + 1}
+                {i < passo ? <Icone nome="confere" tam={13} strokeWidth={2.4} /> : i + 1}
               </span>
               <span className={cx('hidden text-[11px] sm:block', i === passo ? 'text-ouro-400' : 'text-zinc-500')}>
                 {p}
@@ -199,7 +199,7 @@ export function Agendar() {
             <p className="mb-4 text-sm text-zinc-400">Escolha o serviço. Os preços variam conforme o profissional.</p>
 
             <div className="rolagem-fina -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
-              {[{ valor: 'TODOS', rotulo: 'Todos', emoji: '💈' }, ...CATEGORIAS_SERVICO].map((c) => (
+              {[{ valor: 'TODOS', rotulo: 'Todos', traco: 'poste' }, ...CATEGORIAS_SERVICO].map((c) => (
                 <button
                   key={c.valor}
                   onClick={() => setCategoria(c.valor)}
@@ -207,10 +207,10 @@ export function Agendar() {
                     'shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
                     categoria === c.valor
                       ? 'border-ouro-500 bg-ouro-500/15 text-ouro-400'
-                      : 'border-carvao-700 text-zinc-400 hover:border-carvao-600'
+                      : 'border-white/10 text-zinc-400 hover:border-white/18'
                   )}
                 >
-                  <span aria-hidden>{c.emoji}</span> {c.rotulo}
+                  <Icone nome={c.traco} tam={15} /> {c.rotulo}
                 </button>
               ))}
             </div>
@@ -229,10 +229,10 @@ export function Agendar() {
                       onClick={() => { alterar({ servicoId: s.id, barbeiroId: null, data: null, hora: null }); setPasso(1); }}
                       className={cx(
                         'flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors',
-                        ativo ? 'border-ouro-500 bg-ouro-500/10' : 'border-carvao-700 bg-carvao-850 hover:border-carvao-600'
+                        ativo ? 'border-ouro-500 bg-ouro-500/10' : 'border-white/10 bg-white/[.04] backdrop-blur-md hover:border-white/18'
                       )}
                     >
-                      <span className="text-3xl" aria-hidden>{icone(s.icone)}</span>
+                      <Icone nome={s.icone} tam={28} className="mt-0.5 shrink-0 text-ouro-400" />
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-zinc-50">{s.nome}</span>
                         {s.descricao && <span className="mt-0.5 block text-sm text-zinc-500">{s.descricao}</span>}
@@ -257,7 +257,7 @@ export function Agendar() {
             <p className="mb-4 text-sm text-zinc-400">Cada profissional pode ter preço e duração próprios.</p>
 
             {barbeirosDoServico.length === 0 ? (
-              <Vazio emoji="😕" titulo="Nenhum profissional disponível" descricao="Volte e escolha outro serviço." />
+              <Vazio traco="bloqueio" titulo="Nenhum profissional disponível" descricao="Volte e escolha outro serviço." />
             ) : (
               <div className="grid gap-2.5">
                 {barbeirosDoServico.map((b) => {
@@ -268,7 +268,7 @@ export function Agendar() {
                       onClick={() => { alterar({ barbeiroId: b.id, hora: null }); setPasso(2); }}
                       className={cx(
                         'flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors',
-                        ativo ? 'border-ouro-500 bg-ouro-500/10' : 'border-carvao-700 bg-carvao-850 hover:border-carvao-600'
+                        ativo ? 'border-ouro-500 bg-ouro-500/10' : 'border-white/10 bg-white/[.04] backdrop-blur-md hover:border-white/18'
                       )}
                     >
                       <Avatar nome={b.nome} foto={b.foto} cor={b.cor} />
@@ -306,7 +306,7 @@ export function Agendar() {
                   <Carregando texto="Verificando horários..." />
                 ) : opcoes.length === 0 || opcoes.every((o) => o.horarios.length === 0) ? (
                   <Vazio
-                    emoji="📭"
+                    traco="calendario"
                     titulo="Nenhum horário livre neste dia"
                     descricao="Escolha outra data ou outro profissional."
                   />
@@ -330,7 +330,7 @@ export function Agendar() {
                                   'rounded-xl border py-2.5 text-sm font-medium transition-colors',
                                   ativo
                                     ? 'border-ouro-500 bg-ouro-500 text-carvao-950'
-                                    : 'border-carvao-700 bg-carvao-850 text-zinc-200 hover:border-ouro-500/60'
+                                    : 'border-white/10 bg-white/[.04] backdrop-blur-md text-zinc-200 hover:border-ouro-500/60'
                                 )}
                               >
                                 {h}
@@ -350,7 +350,7 @@ export function Agendar() {
         {/* PASSO 4 — cortesia */}
         {passo === 3 && (
           <section className="surgir">
-            <h2 className="mb-1 text-xl font-bold text-zinc-50">Quer algo pra quando chegar? 🥤</h2>
+            <h2 className="mb-1 text-xl font-bold text-zinc-50">Quer algo pra quando chegar?</h2>
             <p className="mb-4 text-sm text-zinc-400">
               Deixamos separado para você. {limiteGratis > 0
                 ? `Até ${limiteGratis} cortesia grátis por atendimento — as demais entram na conta.`
@@ -358,7 +358,7 @@ export function Agendar() {
             </p>
 
             {cortesias.length === 0 ? (
-              <Vazio emoji="🥤" titulo="Sem cortesias no momento" descricao="Você pode seguir para a confirmação." />
+              <Vazio traco="refri" titulo="Sem cortesias no momento" descricao="Você pode seguir para a confirmação." />
             ) : (
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {cortesias.map((c) => {
@@ -370,11 +370,11 @@ export function Agendar() {
                       key={c.id}
                       className={cx(
                         'flex items-center gap-3 rounded-2xl border p-3.5 transition-colors',
-                        qtd > 0 ? 'border-ouro-500 bg-ouro-500/10' : 'border-carvao-700 bg-carvao-850',
+                        qtd > 0 ? 'border-ouro-500 bg-ouro-500/10' : 'border-white/10 bg-white/[.04] backdrop-blur-md',
                         bloqueado && 'opacity-45'
                       )}
                     >
-                      <span className="text-2xl" aria-hidden>{icone(c.icone)}</span>
+                      <Icone nome={c.icone} tam={23} className="shrink-0 text-ouro-400" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-zinc-100">{c.nome}</p>
                         <p className="text-xs">
@@ -388,14 +388,14 @@ export function Agendar() {
                           aria-label={`Diminuir ${c.nome}`}
                           disabled={qtd === 0}
                           onClick={() => alterar({ cortesias: { ...escolha.cortesias, [c.id]: Math.max(0, qtd - 1) } })}
-                          className="h-8 w-8 rounded-lg border border-carvao-700 text-zinc-300 disabled:opacity-30"
+                          className="h-8 w-8 rounded-lg border border-white/10 text-zinc-300 disabled:opacity-30"
                         >−</button>
                         <span className="w-6 text-center text-sm font-semibold text-zinc-100">{qtd}</span>
                         <button
                           aria-label={`Aumentar ${c.nome}`}
                           disabled={bloqueado || qtd >= Math.min(3, c.estoque)}
                           onClick={() => alterar({ cortesias: { ...escolha.cortesias, [c.id]: qtd + 1 } })}
-                          className="h-8 w-8 rounded-lg border border-carvao-700 text-zinc-300 disabled:opacity-30"
+                          className="h-8 w-8 rounded-lg border border-white/10 text-zinc-300 disabled:opacity-30"
                         >+</button>
                       </div>
                     </div>
@@ -415,17 +415,17 @@ export function Agendar() {
           <section className="surgir">
             <h2 className="mb-4 text-xl font-bold text-zinc-50">Confere se está tudo certo</h2>
 
-            <Cartao className="divide-y divide-carvao-800">
-              <Linha icone={icone(servico.icone)} rotulo="Serviço" valor={servico.nome} extra={duracaoTexto(duracao)} />
+            <Cartao className="divide-y divide-white/8">
+              <Linha traco={servico.icone} rotulo="Serviço" valor={servico.nome} extra={duracaoTexto(duracao)} />
               <Linha
-                icone={barbeiroEscolhido?.foto || '💈'}
+                traco={barbeiroEscolhido?.foto || 'poste'}
                 rotulo="Profissional"
                 valor={barbeiroEscolhido?.apelido || barbeiroEscolhido?.nome || '—'}
               />
-              <Linha icone="📅" rotulo="Data" valor={dataExtenso(escolha.data)} extra={`às ${escolha.hora}`} />
+              <Linha traco="calendario" rotulo="Data" valor={dataExtenso(escolha.data)} extra={`às ${escolha.hora}`} />
               {itensCortesia.length > 0 && (
                 <Linha
-                  icone="🥤"
+                  traco="refri"
                   rotulo="Cortesias"
                   valor={itensCortesia.map((i) => `${i.quantidade}× ${i.produto.nome}`).join(', ')}
                   extra={totalCortesias > 0 ? `+ ${dinheiro(totalCortesias)}` : 'grátis'}
@@ -437,7 +437,7 @@ export function Agendar() {
               value={escolha.observacoes}
               onChange={(e) => alterar({ observacoes: e.target.value })}
               placeholder="Alguma observação para o barbeiro? (opcional)"
-              className="mt-3 w-full rounded-xl border border-carvao-700 bg-carvao-850 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
+              className="mt-3 w-full rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
               rows={2}
             />
 
@@ -482,7 +482,7 @@ export function Agendar() {
           </Botao>
         ) : (
           <Botao variante="ouro" tamanho="lg" blocos carregando={enviando} onClick={confirmar}>
-            {usuario ? '✓ Confirmar agendamento' : 'Entrar e confirmar'}
+            {usuario ? 'Confirmar agendamento' : 'Entrar e confirmar'}
           </Botao>
         )}
       </div>
@@ -490,10 +490,10 @@ export function Agendar() {
   );
 }
 
-function Linha({ icone: ic, rotulo, valor, extra }: { icone: string; rotulo: string; valor: string; extra?: string }) {
+function Linha({ traco, rotulo, valor, extra }: { traco: string; rotulo: string; valor: string; extra?: string }) {
   return (
     <div className="flex items-center gap-3.5 px-4 py-3.5">
-      <span className="text-2xl" aria-hidden>{ic}</span>
+      <Icone nome={traco} tam={20} className="shrink-0 text-aco-400" />
       <div className="min-w-0 flex-1">
         <p className="text-[11px] uppercase tracking-wide text-zinc-500">{rotulo}</p>
         <p className="font-medium text-zinc-100">{valor}</p>
@@ -527,8 +527,8 @@ function CalendarioTiras({ dias, selecionado, aoEscolher }: {
             className={cx(
               'w-[86px] shrink-0 rounded-2xl border px-2 py-3 text-center transition-colors',
               ativo ? 'border-ouro-500 bg-ouro-500 text-carvao-950'
-                : cheio ? 'cursor-not-allowed border-carvao-800 bg-carvao-900 text-zinc-700'
-                : 'border-carvao-700 bg-carvao-850 text-zinc-200 hover:border-ouro-500/60'
+                : cheio ? 'cursor-not-allowed border-white/8 bg-black/25 text-zinc-700'
+                : 'border-white/10 bg-white/[.04] backdrop-blur-md text-zinc-200 hover:border-ouro-500/60'
             )}
           >
             <span className="block text-[11px] uppercase tracking-wide opacity-70">
@@ -549,17 +549,19 @@ function Comprovante({ agendamento, aoFinalizar }: { agendamento: Agendamento; a
   const [data, hora] = agendamento.inicio.split('T');
   return (
     <div className="mx-auto max-w-md py-8 text-center">
-      <div className="surgir mb-6 text-6xl" aria-hidden>✅</div>
+      <div className="vidro-latao surgir mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full text-ouro-400">
+        <Icone nome="confere" tam={34} strokeWidth={1.6} />
+      </div>
       <h1 className="text-2xl font-bold text-zinc-50">Horário confirmado!</h1>
       <p className="mt-2 text-sm text-zinc-400">Te esperamos na barbearia. Chegue com 5 minutos de antecedência.</p>
 
-      <Cartao className="mt-6 divide-y divide-carvao-800 text-left">
-        <Linha icone={icone(agendamento.servico.icone)} rotulo="Serviço" valor={agendamento.servico.nome} />
-        <Linha icone={agendamento.barbeiro.foto || '💈'} rotulo="Profissional"
+      <Cartao className="mt-6 divide-y divide-white/8 text-left">
+        <Linha traco={agendamento.servico.icone} rotulo="Serviço" valor={agendamento.servico.nome} />
+        <Linha traco={agendamento.barbeiro.foto || 'poste'} rotulo="Profissional"
           valor={agendamento.barbeiro.apelido || agendamento.barbeiro.nome} />
-        <Linha icone="📅" rotulo="Quando" valor={dataExtenso(data)} extra={`às ${hora}`} />
+        <Linha traco="calendario" rotulo="Quando" valor={dataExtenso(data)} extra={`às ${hora}`} />
         {agendamento.cortesias.length > 0 && (
-          <Linha icone="🥤" rotulo="Separamos para você"
+          <Linha traco="refri" rotulo="Separamos para você"
             valor={agendamento.cortesias.map((c) => `${c.quantidade}× ${c.nome}`).join(', ')} />
         )}
         <div className="flex items-center justify-between px-4 py-3.5">
@@ -570,7 +572,7 @@ function Comprovante({ agendamento, aoFinalizar }: { agendamento: Agendamento; a
 
       <div className="mt-6 flex flex-col gap-2.5">
         <Botao variante="ouro" tamanho="lg" blocos onClick={aoFinalizar}>Ver meus agendamentos</Botao>
-        <Etiqueta className="mx-auto border-carvao-700 text-zinc-500">
+        <Etiqueta className="mx-auto border-white/10 text-zinc-500">
           Código do agendamento: #{agendamento.id}
         </Etiqueta>
       </div>

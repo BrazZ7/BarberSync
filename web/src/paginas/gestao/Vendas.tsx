@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, qs } from '../../lib/api';
 import { dinheiro, hojeISO, somarDias } from '../../lib/formato';
-import { CATEGORIAS_PRODUTO, PAGAMENTOS, icone } from '../../lib/icones';
+import { CATEGORIAS_PRODUTO, PAGAMENTOS, Icone } from '../../lib/icones';
 import {
   Aviso, Botao, Campo, Cartao, Carregando, Etiqueta, Modal, Selecao, Titulo, Vazio, cx
 } from '../../componentes/ui';
@@ -44,7 +44,7 @@ export function Vendas() {
     <div>
       <Titulo
         descricao="Vendas de produtos pelo app, no balcão e junto com o atendimento."
-        acao={<Botao variante="ouro" onClick={() => setPdvAberto(true)}>🛒 Nova venda no balcão</Botao>}
+        acao={<Botao variante="ouro" onClick={() => setPdvAberto(true)}><Icone nome="carrinho" tam={15} /> Nova venda no balcão</Botao>}
       >
         Vendas
       </Titulo>
@@ -73,7 +73,7 @@ export function Vendas() {
 
       {aguardando.length > 0 && (
         <Cartao className="mb-5 border-sky-500/40 bg-sky-500/[0.07] p-4">
-          <p className="font-semibold text-sky-300">📦 {aguardando.length} pedido(s) aguardando retirada</p>
+          <p className="flex items-center gap-2 font-semibold text-sky-300"><Icone nome="caixa" tam={16} /> {aguardando.length} pedido(s) aguardando retirada</p>
           <div className="mt-3 space-y-2">
             {aguardando.map((p) => (
               <div key={p.id} className="flex items-center gap-3 text-sm">
@@ -91,18 +91,18 @@ export function Vendas() {
       {carregando ? (
         <Carregando />
       ) : pedidos.length === 0 ? (
-        <Vazio emoji="🧾" titulo="Nenhuma venda no período"
+        <Vazio traco="moeda" titulo="Nenhuma venda no período"
           descricao="Ajuste as datas ou registre uma venda no balcão." />
       ) : (
-        <Cartao className="divide-y divide-carvao-800">
+        <Cartao className="divide-y divide-white/8">
           {pedidos.map((p) => (
             <div key={p.id} className={cx('px-4 py-3', p.status === 'CANCELADO' && 'opacity-50')}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-zinc-100">#{p.id}</span>
                 <Etiqueta className={p.canal === 'LOJA'
                   ? 'border-sky-500/30 bg-sky-500/10 text-sky-300'
-                  : 'border-carvao-600 text-zinc-400'}>
-                  {p.canal === 'LOJA' ? '📱 App' : '🏪 Balcão'}
+                  : 'border-white/18 text-zinc-400'}>
+                  {p.canal === 'LOJA' ? 'App' : 'Balcão'}
                 </Etiqueta>
                 <span className="text-sm text-zinc-400">{p.cliente_nome ?? 'Sem identificação'}</span>
                 <span className="text-xs text-zinc-600">
@@ -196,7 +196,7 @@ function PDV({ aberto, aoFechar, aoVender }: { aberto: boolean; aoFechar: () => 
   return (
     <Modal aberto={aberto} aoFechar={aoFechar} titulo="Venda no balcão" largura="max-w-2xl">
       <div className="space-y-4">
-        <Campo placeholder="🔎 Buscar produto..." value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <Campo placeholder="Buscar produto..." value={busca} onChange={(e) => setBusca(e.target.value)} />
 
         <div className="rolagem-fina grid max-h-64 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
           {filtrados.map((p) => {
@@ -209,12 +209,12 @@ function PDV({ aberto, aoFechar, aoVender }: { aberto: boolean; aoFechar: () => 
                 onClick={() => somar(p, 1)}
                 className={cx(
                   'rounded-xl border p-3 text-left transition-colors',
-                  qtd > 0 ? 'border-ouro-500 bg-ouro-500/10' : 'border-carvao-700 bg-carvao-850 hover:border-carvao-600',
+                  qtd > 0 ? 'border-ouro-500 bg-ouro-500/10' : 'border-white/10 bg-white/[.04] backdrop-blur-md hover:border-white/18',
                   p.estoque <= 0 && 'cursor-not-allowed opacity-40'
                 )}
               >
                 <div className="flex items-start justify-between">
-                  <span className="text-xl" aria-hidden>{icone(p.icone)}</span>
+                  <Icone nome={p.icone} tam={20} className="shrink-0 text-ouro-400" />
                   {qtd > 0 && (
                     <span className="rounded-full bg-ouro-500 px-1.5 text-xs font-bold text-carvao-950">{qtd}</span>
                   )}
@@ -230,17 +230,17 @@ function PDV({ aberto, aoFechar, aoVender }: { aberto: boolean; aoFechar: () => 
         </div>
 
         {linhas.length > 0 && (
-          <Cartao className="divide-y divide-carvao-800">
+          <Cartao className="divide-y divide-white/8">
             {linhas.map((l) => (
               <div key={l.produto.id} className="flex items-center gap-3 px-4 py-2.5">
-                <span className="text-lg" aria-hidden>{icone(l.produto.icone)}</span>
+                <Icone nome={l.produto.icone} tam={19} className="shrink-0 text-ouro-400" />
                 <span className="min-w-0 flex-1 truncate text-sm text-zinc-100">{l.produto.nome}</span>
                 <div className="flex items-center gap-1">
                   <button type="button" onClick={() => somar(l.produto, -1)}
-                    className="h-7 w-7 rounded-lg border border-carvao-700 text-zinc-300">−</button>
+                    className="h-7 w-7 rounded-lg border border-white/10 text-zinc-300">−</button>
                   <span className="w-6 text-center text-sm font-semibold">{l.quantidade}</span>
                   <button type="button" onClick={() => somar(l.produto, 1)}
-                    className="h-7 w-7 rounded-lg border border-carvao-700 text-zinc-300">+</button>
+                    className="h-7 w-7 rounded-lg border border-white/10 text-zinc-300">+</button>
                 </div>
                 <span className="w-20 text-right text-sm font-semibold text-ouro-400">
                   {dinheiro(l.produto.preco * l.quantidade)}
@@ -260,7 +260,7 @@ function PDV({ aberto, aoFechar, aoVender }: { aberto: boolean; aoFechar: () => 
         </div>
 
         <Selecao rotulo="Pagamento" value={pagamento} onChange={(e) => setPagamento(e.target.value)}>
-          {PAGAMENTOS.map((p) => <option key={p.valor} value={p.valor}>{p.emoji} {p.rotulo}</option>)}
+          {PAGAMENTOS.map((p) => <option key={p.valor} value={p.valor}>{p.rotulo}</option>)}
         </Selecao>
 
         <div className="flex items-center justify-between rounded-xl border border-ouro-500/40 bg-ouro-500/[0.07] px-4 py-3">

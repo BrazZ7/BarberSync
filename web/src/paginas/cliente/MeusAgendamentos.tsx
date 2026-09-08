@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { dataExtenso, dinheiro, duracaoTexto, partes } from '../../lib/formato';
-import { STATUS_AGENDAMENTO, icone } from '../../lib/icones';
+import { STATUS_AGENDAMENTO, Icone } from '../../lib/icones';
 import { Avatar, Aviso, Botao, Cartao, Carregando, Etiqueta, Modal, Vazio, cx } from '../../componentes/ui';
 import type { Agendamento, Pedido } from '../../lib/tipos';
 
@@ -46,7 +46,7 @@ export function MeusAgendamentos() {
     <div>
       <h1 className="mb-5 text-2xl font-bold text-zinc-50">Meus agendamentos</h1>
 
-      <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-carvao-700 bg-carvao-850 p-1">
+      <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md p-1">
         {([['horarios', `Horários (${agendamentos.length})`], ['compras', `Compras (${pedidos.length})`]] as const).map(([v, r]) => (
           <button
             key={v}
@@ -66,7 +66,7 @@ export function MeusAgendamentos() {
       {aba === 'horarios' ? (
         agendamentos.length === 0 ? (
           <Vazio
-            emoji="📅"
+            traco="calendario"
             titulo="Você ainda não tem agendamentos"
             descricao="Escolha um corte e reserve seu horário em poucos toques."
             acao={<Link to="/agendar"><Botao variante="ouro">Agendar agora</Botao></Link>}
@@ -97,7 +97,7 @@ export function MeusAgendamentos() {
         )
       ) : pedidos.length === 0 ? (
         <Vazio
-          emoji="🛍️"
+          traco="sacola"
           titulo="Nenhuma compra ainda"
           descricao="Confira as pomadas, shampoos e perfumes da casa."
           acao={<Link to="/loja"><Botao variante="ouro">Ir para a loja</Botao></Link>}
@@ -170,11 +170,11 @@ function CartaoAgendamento({ a, destaque, aoCancelar, aoAvaliar }: {
   return (
     <Cartao className={cx('p-4', destaque && 'border-ouro-500/40 bg-ouro-500/[0.06]')}>
       <div className="flex items-start gap-4">
-        <span className="text-3xl" aria-hidden>{icone(a.servico.icone)}</span>
+        <Icone nome={a.servico.icone} tam={28} className="mt-0.5 shrink-0 text-ouro-400" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-semibold text-zinc-50">{a.servico.nome}</h3>
-            <Etiqueta className={st.classe}>{st.emoji} {st.rotulo}</Etiqueta>
+            <Etiqueta className={st.classe}><span className={`h-1.5 w-1.5 rounded-full ${st.ponto}`} /> {st.rotulo}</Etiqueta>
           </div>
           <p className="mt-1 text-sm text-zinc-400">
             {dataExtenso(data)} · <b className="text-zinc-200">{hora}</b> · {duracaoTexto(a.servico.duracao_min)}
@@ -185,14 +185,18 @@ function CartaoAgendamento({ a, destaque, aoCancelar, aoAvaliar }: {
           </div>
 
           {a.cortesias.length > 0 && (
-            <p className="mt-2 rounded-lg bg-carvao-900 px-3 py-2 text-xs text-zinc-400">
-              🥤 Separado para você: {a.cortesias.map((c) => `${c.quantidade}× ${c.nome}`).join(', ')}
+            <p className="mt-2 rounded-lg bg-black/25 px-3 py-2 text-xs text-zinc-400">
+              <Icone nome="refri" tam={14} className="mr-1.5 inline-block align-[-2px] text-ouro-500" />
+              Separado para você: {a.cortesias.map((c) => `${c.quantidade}× ${c.nome}`).join(', ')}
             </p>
           )}
 
           {a.avaliacao && (
             <p className="mt-2 text-xs text-amber-300">
-              {'★'.repeat(a.avaliacao.nota)}{'☆'.repeat(5 - a.avaliacao.nota)}
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Icone key={n} nome="combo" tam={13} preenchido={n <= a.avaliacao!.nota}
+                  className={cx('inline-block align-[-1px]', n <= a.avaliacao!.nota ? 'text-amber-300' : 'text-carvao-600')} />
+              ))}
               {a.avaliacao.comentario && <span className="ml-2 text-zinc-500">"{a.avaliacao.comentario}"</span>}
             </p>
           )}
@@ -203,7 +207,7 @@ function CartaoAgendamento({ a, destaque, aoCancelar, aoAvaliar }: {
               <Botao variante="fantasma" tamanho="sm" onClick={aoCancelar}>Cancelar</Botao>
             )}
             {a.pode_avaliar && aoAvaliar && (
-              <Botao variante="contorno" tamanho="sm" onClick={aoAvaliar}>⭐ Avaliar</Botao>
+              <Botao variante="contorno" tamanho="sm" onClick={aoAvaliar}><Icone nome="combo" tam={14} /> Avaliar</Botao>
             )}
           </div>
         </div>
@@ -249,9 +253,9 @@ function ModalAvaliacao({ agendamento, aoFechar, aoEnviar }: {
                 key={n}
                 onClick={() => setNota(n)}
                 aria-label={`${n} estrelas`}
-                className={cx('text-4xl transition-transform hover:scale-110', n <= nota ? 'text-amber-400' : 'text-carvao-600')}
+                className={cx('transition-transform hover:scale-110', n <= nota ? 'text-amber-400' : 'text-carvao-600')}
               >
-                ★
+                <Icone nome="combo" tam={34} preenchido={n <= nota} />
               </button>
             ))}
           </div>
@@ -260,7 +264,7 @@ function ModalAvaliacao({ agendamento, aoFechar, aoEnviar }: {
             onChange={(e) => setComentario(e.target.value)}
             placeholder="Quer deixar um comentário? (opcional)"
             rows={3}
-            className="w-full rounded-xl border border-carvao-700 bg-carvao-850 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
           />
           <Aviso>{erro}</Aviso>
           <Botao variante="ouro" blocos carregando={enviando} onClick={enviar}>Enviar avaliação</Botao>

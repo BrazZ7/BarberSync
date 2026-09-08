@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, qs } from '../../lib/api';
 import { dataExtenso, dinheiro, hojeISO, partes, somarDias } from '../../lib/formato';
-import { STATUS_AGENDAMENTO, icone } from '../../lib/icones';
+import { STATUS_AGENDAMENTO, Icone } from '../../lib/icones';
 import { Aviso, Botao, Cartao, Carregando, Etiqueta, Selecao, Titulo, Vazio, cx } from '../../componentes/ui';
 import type { Resumo } from '../../lib/tipos';
 
@@ -63,13 +63,13 @@ export function Painel() {
 
       {/* Indicadores principais */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Indicador emoji="💰" rotulo="Faturamento do período" valor={dinheiro(resumo.receita.total)}
+        <Indicador traco="moeda" rotulo="Faturamento do período" valor={dinheiro(resumo.receita.total)}
           detalhe={`Serviços ${dinheiro(resumo.receita.servicos)} · Loja ${dinheiro(resumo.receita.produtos)}`} destaque />
-        <Indicador emoji="✂️" rotulo="Atendimentos concluídos" valor={String(resumo.receita.atendimentos)}
+        <Indicador traco="tesoura" rotulo="Atendimentos concluídos" valor={String(resumo.receita.atendimentos)}
           detalhe={`Ticket médio ${dinheiro(resumo.receita.ticket_medio)}`} />
-        <Indicador emoji="📅" rotulo="Agenda de hoje" valor={String(resumo.hoje.total)}
+        <Indicador traco="calendario" rotulo="Agenda de hoje" valor={String(resumo.hoje.total)}
           detalhe={`${resumo.hoje.concluidos} concluídos · caixa de hoje ${dinheiro(resumo.hoje.receita)}`} />
-        <Indicador emoji="⭐" rotulo="Satisfação"
+        <Indicador traco="combo" rotulo="Satisfação"
           valor={resumo.avaliacoes.media ? `${resumo.avaliacoes.media} / 5` : '—'}
           detalhe={`${resumo.avaliacoes.qtd} avaliações · ${resumo.novos_clientes} clientes novos`} />
       </div>
@@ -80,7 +80,7 @@ export function Painel() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="flex items-center gap-2 font-semibold text-amber-300">
-                <span aria-hidden>⚠️</span> {resumo.estoque_baixo.length} produto(s) no limite do estoque
+                <Icone nome="alerta" tam={16} /> {resumo.estoque_baixo.length} produto(s) no limite do estoque
               </p>
               <p className="mt-1 text-sm text-zinc-400">
                 {resumo.estoque_baixo.slice(0, 5).map((p) => `${p.nome} (${p.estoque})`).join(' · ')}
@@ -97,20 +97,20 @@ export function Painel() {
         <section className="lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-semibold text-zinc-100">Agenda de hoje</h2>
-            <Link to="/gestao/agenda" className="text-sm text-ouro-400 hover:underline">Abrir agenda →</Link>
+            <Link to="/gestao/agenda" className="text-sm text-ouro-400 hover:underline">Abrir agenda</Link>
           </div>
           {resumo.hoje.agendamentos.length === 0 ? (
-            <Vazio emoji="📭" titulo="Nenhum horário marcado hoje"
+            <Vazio traco="calendario" titulo="Nenhum horário marcado hoje"
               descricao="Aproveite para repor o estoque ou revisar os preços." />
           ) : (
-            <Cartao className="divide-y divide-carvao-800">
+            <Cartao className="divide-y divide-white/8">
               {resumo.hoje.agendamentos.map((a) => {
                 const st = STATUS_AGENDAMENTO[a.status];
                 return (
                   <div key={a.id} className="flex items-center gap-3 px-4 py-3">
                     <span className="w-12 shrink-0 text-sm font-bold text-ouro-400">{partes(a.inicio).hora}</span>
                     <span className="h-9 w-1 shrink-0 rounded-full" style={{ background: a.barbeiro_cor }} aria-hidden />
-                    <span className="text-xl" aria-hidden>{icone(a.servico_icone)}</span>
+                    <Icone nome={a.servico_icone} tam={20} className="shrink-0 text-ouro-400" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-zinc-100">{a.cliente_nome}</p>
                       <p className="truncate text-xs text-zinc-500">{a.servico_nome} · {a.barbeiro_nome}</p>
@@ -127,7 +127,7 @@ export function Painel() {
         {/* Desempenho por barbeiro */}
         <section>
           <h2 className="mb-3 font-semibold text-zinc-100">Por barbeiro</h2>
-          <Cartao className="divide-y divide-carvao-800">
+          <Cartao className="divide-y divide-white/8">
             {resumo.por_barbeiro.map((b) => (
               <div key={b.id} className="px-4 py-3">
                 <div className="flex items-center gap-2">
@@ -173,24 +173,24 @@ export function Painel() {
       {/* Rankings */}
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         <Ranking titulo="Serviços mais vendidos" vazio="Nenhum atendimento concluído no período."
-          itens={resumo.top_servicos.map((s) => ({ chave: s.nome, emoji: icone(s.icone, '✂️'), nome: s.nome, qtd: s.qtd, total: s.total }))} />
+          itens={resumo.top_servicos.map((s) => ({ chave: s.nome, traco: s.icone, nome: s.nome, qtd: s.qtd, total: s.total }))} />
         <Ranking titulo="Produtos mais vendidos" vazio="Nenhum produto vendido no período."
-          itens={resumo.top_produtos.map((p) => ({ chave: p.nome, emoji: '🧴', nome: p.nome, qtd: p.qtd, total: p.total }))} />
+          itens={resumo.top_produtos.map((p) => ({ chave: p.nome, traco: 'caixa', nome: p.nome, qtd: p.qtd, total: p.total }))} />
       </div>
     </div>
   );
 }
 
-function Indicador({ emoji, rotulo, valor, detalhe, destaque }: {
-  emoji: string; rotulo: string; valor: string; detalhe?: string; destaque?: boolean;
+function Indicador({ traco, rotulo, valor, detalhe, destaque }: {
+  traco: string; rotulo: string; valor: string; detalhe?: string; destaque?: boolean;
 }) {
   return (
-    <Cartao className={cx('p-4', destaque && 'border-ouro-500/40 bg-ouro-500/[0.07]')}>
-      <div className="flex items-start justify-between">
-        <span className="text-xs uppercase tracking-wide text-zinc-500">{rotulo}</span>
-        <span className="text-xl" aria-hidden>{emoji}</span>
+    <Cartao destaque={destaque} className="p-4">
+      <div className="flex items-start justify-between gap-3">
+        <span className="versal text-zinc-500">{rotulo}</span>
+        <Icone nome={traco} tam={18} className={destaque ? 'text-ouro-400' : 'text-aco-600'} />
       </div>
-      <p className={cx('mt-2 text-2xl font-bold', destaque ? 'text-ouro-400' : 'text-zinc-50')}>{valor}</p>
+      <p className={cx('serifa mt-2 text-4xl leading-none tabular', destaque ? 'text-ouro-400' : 'text-zinc-50')}>{valor}</p>
       {detalhe && <p className="mt-1 text-xs text-zinc-500">{detalhe}</p>}
     </Cartao>
   );
@@ -199,7 +199,7 @@ function Indicador({ emoji, rotulo, valor, detalhe, destaque }: {
 function Ranking({ titulo, itens, vazio }: {
   titulo: string;
   vazio: string;
-  itens: Array<{ chave: string; emoji: string; nome: string; qtd: number; total: number }>;
+  itens: Array<{ chave: string; traco: string; nome: string; qtd: number; total: number }>;
 }) {
   const maior = Math.max(1, ...itens.map((i) => i.qtd));
   return (
@@ -208,16 +208,16 @@ function Ranking({ titulo, itens, vazio }: {
       {itens.length === 0 ? (
         <Cartao className="px-4 py-8 text-center text-sm text-zinc-500">{vazio}</Cartao>
       ) : (
-        <Cartao className="divide-y divide-carvao-800">
+        <Cartao className="divide-y divide-white/8">
           {itens.map((i) => (
             <div key={i.chave} className="px-4 py-3">
               <div className="flex items-center gap-3">
-                <span className="text-lg" aria-hidden>{i.emoji}</span>
+                <Icone nome={i.traco} tam={19} className="shrink-0 text-ouro-400" />
                 <span className="flex-1 truncate text-sm text-zinc-100">{i.nome}</span>
                 <span className="text-sm font-semibold text-zinc-300">{dinheiro(i.total)}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-2">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-carvao-800">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[.07]">
                   <div className="h-full rounded-full bg-ouro-500/70" style={{ width: `${(i.qtd / maior) * 100}%` }} />
                 </div>
                 <span className="w-10 text-right text-xs text-zinc-500">{i.qtd}×</span>

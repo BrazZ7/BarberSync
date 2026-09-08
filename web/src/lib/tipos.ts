@@ -154,6 +154,7 @@ export interface Pedido {
 
 export interface Config {
   nome: string;
+  logo: string;
   slogan: string;
   endereco: string;
   telefone: string;

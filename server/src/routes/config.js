@@ -10,6 +10,7 @@ const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const schema = z.object({
   nome: z.string().trim().min(2).optional(),
+  logo: z.string().trim().max(500).optional().or(z.literal('')),
   slogan: z.string().trim().optional(),
   endereco: z.string().trim().optional(),
   telefone: z.string().trim().optional(),

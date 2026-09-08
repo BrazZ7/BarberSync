@@ -34,6 +34,7 @@ export function Ajustes() {
     try {
       await api.put<Config>('/config', {
         nome: form.nome,
+        logo: form.logo ?? '',
         slogan: form.slogan,
         endereco: form.endereco,
         telefone: form.telefone,
@@ -88,6 +89,21 @@ export function Ajustes() {
           <div className="space-y-4">
             <Campo rotulo="Nome da barbearia" required value={form.nome}
               onChange={(e) => setForm({ ...form, nome: e.target.value })} />
+
+            <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+              <Campo
+                rotulo="Logo da barbearia"
+                placeholder="https://.../logo.png"
+                dica="Endereço de uma imagem. Ela ocupa o espaço reservado na tela inicial do cliente."
+                value={form.logo ?? ''}
+                onChange={(e) => setForm({ ...form, logo: e.target.value })}
+              />
+              <div className="vidro-leve flex h-24 w-40 items-center justify-center overflow-hidden rounded-2xl p-3">
+                {form.logo
+                  ? <img src={form.logo} alt="Prévia da logo" className="max-h-full max-w-full object-contain" />
+                  : <span className="text-center text-[11px] leading-snug text-zinc-600">Sem logo<br />definida</span>}
+              </div>
+            </div>
             <Campo rotulo="Frase de apresentação" value={form.slogan}
               dica="Aparece na tela inicial do cliente."
               onChange={(e) => setForm({ ...form, slogan: e.target.value })} />

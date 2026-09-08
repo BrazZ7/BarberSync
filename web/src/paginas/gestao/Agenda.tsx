@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, qs } from '../../lib/api';
 import { dataExtenso, dinheiro, duracaoTexto, hojeISO, partes, somarDias } from '../../lib/formato';
-import { PAGAMENTOS, STATUS_AGENDAMENTO, icone } from '../../lib/icones';
+import { PAGAMENTOS, STATUS_AGENDAMENTO, Icone } from '../../lib/icones';
 import {
   Alternar, Avatar, Aviso, Botao, Campo, Cartao, Carregando, Etiqueta,
   Modal, Selecao, Titulo, Vazio, cx
@@ -73,7 +73,7 @@ export function Agenda() {
         descricao={dataExtenso(data)}
         acao={
           <div className="flex flex-wrap gap-2">
-            <Botao variante="contorno" onClick={() => setBloqueioAberto(true)}>🚫 Bloquear horário</Botao>
+            <Botao variante="contorno" onClick={() => setBloqueioAberto(true)}><Icone nome="bloqueio" tam={15} /> Bloquear horário</Botao>
             <Botao variante="ouro" onClick={() => setNovoAberto(true)}>+ Encaixar cliente</Botao>
           </div>
         }
@@ -83,14 +83,14 @@ export function Agenda() {
 
       {/* Navegacao de datas */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Botao variante="contorno" tamanho="sm" onClick={() => setData(somarDias(data, -1))}>←</Botao>
+        <Botao variante="contorno" tamanho="sm" onClick={() => setData(somarDias(data, -1))} aria-label="Dia anterior"><Icone nome="esquerda" tam={15} /></Botao>
         <input
           type="date"
           value={data}
           onChange={(e) => setData(e.target.value || hojeISO())}
-          className="rounded-xl border border-carvao-700 bg-carvao-850 px-3 py-2 text-sm text-zinc-100 focus:border-ouro-500 focus:outline-none"
+          className="rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md px-3 py-2 text-sm text-zinc-100 focus:border-ouro-500 focus:outline-none"
         />
-        <Botao variante="contorno" tamanho="sm" onClick={() => setData(somarDias(data, 1))}>→</Botao>
+        <Botao variante="contorno" tamanho="sm" onClick={() => setData(somarDias(data, 1))} aria-label="Próximo dia"><Icone nome="direita" tam={15} /></Botao>
         <Botao variante={data === hojeISO() ? 'ouro' : 'contorno'} tamanho="sm" onClick={() => setData(hojeISO())}>
           Hoje
         </Botao>
@@ -123,7 +123,7 @@ export function Agenda() {
         <div className="mb-4 flex flex-wrap gap-2">
           {bloqueios.map((b) => (
             <Etiqueta key={b.id} className="border-rose-500/30 bg-rose-500/10 text-rose-300">
-              🚫 {b.barbeiro_nome ?? 'Toda a barbearia'} · {partes(b.inicio).hora}–{partes(b.fim).hora}
+              <Icone nome="bloqueio" tam={13} /> {b.barbeiro_nome ?? 'Toda a barbearia'} · {partes(b.inicio).hora}–{partes(b.fim).hora}
               {b.motivo && ` · ${b.motivo}`}
               <button
                 onClick={async () => { await api.delete(`/agendamentos/bloqueios/${b.id}`); carregar(); }}
@@ -138,7 +138,7 @@ export function Agenda() {
       {carregando ? (
         <Carregando />
       ) : agendamentos.length === 0 ? (
-        <Vazio emoji="📭" titulo="Nenhum horário marcado neste dia"
+        <Vazio traco="calendario" titulo="Nenhum horário marcado neste dia"
           acao={<Botao variante="ouro" onClick={() => setNovoAberto(true)}>Encaixar cliente</Botao>} />
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
@@ -161,17 +161,17 @@ export function Agenda() {
                         <Cartao key={a.id} aoClicar={() => setDetalhe(a)} className="p-3">
                           <div className="flex items-center gap-3">
                             <span className="w-11 shrink-0 text-sm font-bold text-ouro-400">{partes(a.inicio).hora}</span>
-                            <span className="text-xl" aria-hidden>{icone(a.servico.icone)}</span>
+                            <Icone nome={a.servico.icone} tam={20} className="shrink-0 text-ouro-400" />
                             <div className="min-w-0 flex-1">
                               <p className="truncate text-sm font-medium text-zinc-100">{a.cliente_nome}</p>
                               <p className="truncate text-xs text-zinc-500">
                                 {a.servico.nome} · {duracaoTexto(a.servico.duracao_min)}
-                                {a.cortesias.length > 0 && ' · 🥤'}
+                                {a.cortesias.length > 0 && <Icone nome="refri" tam={12} className="ml-1.5 inline-block align-[-1px] text-ouro-500" />}
                               </p>
                             </div>
                             <div className="shrink-0 text-right">
                               <p className="text-sm font-semibold text-zinc-200">{dinheiro(a.total)}</p>
-                              <Etiqueta className={cx('mt-0.5', st.classe)}>{st.emoji}</Etiqueta>
+                              <Etiqueta className={cx('mt-0.5', st.classe)} title={st.rotulo}><span className={cx('h-1.5 w-1.5 rounded-full', st.ponto)} /> {st.rotulo}</Etiqueta>
                             </div>
                           </div>
                         </Cartao>
@@ -228,29 +228,29 @@ function ModalDetalhe({ agendamento, aoFechar, aoMudarStatus }: {
     <Modal aberto aoFechar={aoFechar} titulo={`${partes(a.inicio).hora} · ${a.cliente_nome}`}>
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <Etiqueta className={st.classe}>{st.emoji} {st.rotulo}</Etiqueta>
-          <Etiqueta className="border-carvao-700 text-zinc-500">
-            {a.origem === 'CLIENTE' ? '📱 Pelo app' : '🏪 Balcão'}
+          <Etiqueta className={st.classe}><span className={`h-1.5 w-1.5 rounded-full ${st.ponto}`} /> {st.rotulo}</Etiqueta>
+          <Etiqueta className="border-white/10 text-zinc-500">
+            {a.origem === 'CLIENTE' ? 'Pelo app' : 'Balcão'}
           </Etiqueta>
         </div>
 
-        <Cartao className="divide-y divide-carvao-800">
-          <Info rotulo="Serviço" valor={`${icone(a.servico.icone)} ${a.servico.nome}`}
+        <Cartao className="divide-y divide-white/8">
+          <Info rotulo="Serviço" valor={a.servico.nome} traco={a.servico.icone}
             extra={duracaoTexto(a.servico.duracao_min)} />
-          <Info rotulo="Profissional" valor={a.barbeiro.apelido || a.barbeiro.nome} />
-          <Info rotulo="Horário" valor={`${partes(a.inicio).hora} – ${partes(a.fim).hora}`}
+          <Info rotulo="Profissional" valor={a.barbeiro.apelido || a.barbeiro.nome} traco={a.barbeiro.foto || 'poste'} />
+          <Info traco="calendario" rotulo="Horário" valor={`${partes(a.inicio).hora} – ${partes(a.fim).hora}`}
             extra={dataExtenso(partes(a.inicio).data)} />
-          {a.cliente_tel && <Info rotulo="Contato" valor={a.cliente_tel} />}
-          {a.observacoes && <Info rotulo="Observações" valor={a.observacoes} />}
+          {a.cliente_tel && <Info traco="telefone" rotulo="Contato" valor={a.cliente_tel} />}
+          {a.observacoes && <Info traco="nota" rotulo="Observações" valor={a.observacoes} />}
         </Cartao>
 
         {a.cortesias.length > 0 && (
           <div>
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-400">Cortesias a entregar</p>
-            <Cartao className="divide-y divide-carvao-800">
+            <Cartao className="divide-y divide-white/8">
               {a.cortesias.map((c) => (
                 <div key={c.id} className="flex items-center gap-3 px-4 py-2.5">
-                  <span className="text-xl" aria-hidden>{icone(c.icone)}</span>
+                  <Icone nome={c.icone} tam={20} className="shrink-0 text-ouro-400" />
                   <span className="flex-1 text-sm text-zinc-200">{c.quantidade}× {c.nome}</span>
                   <span className="text-xs text-zinc-500">{c.preco === 0 ? 'grátis' : dinheiro(c.preco)}</span>
                   {c.entregue && <Etiqueta className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300">entregue</Etiqueta>}
@@ -266,25 +266,25 @@ function ModalDetalhe({ agendamento, aoFechar, aoMudarStatus }: {
         </div>
 
         {!encerrado && (
-          <div className="space-y-3 border-t border-carvao-800 pt-4">
+          <div className="space-y-3 border-t border-white/8 pt-4">
             {a.status === 'CONFIRMADO' && (
               <Botao variante="escuro" blocos onClick={() => aoMudarStatus(a, 'EM_ATENDIMENTO')}>
-                💈 Iniciar atendimento
+                <Icone nome="poste" tam={16} /> Iniciar atendimento
               </Botao>
             )}
 
             <Selecao rotulo="Forma de pagamento" value={pagamento} onChange={(e) => setPagamento(e.target.value)}>
               {PAGAMENTOS.filter((p) => p.valor !== 'NA_RETIRADA').map((p) => (
-                <option key={p.valor} value={p.valor}>{p.emoji} {p.rotulo}</option>
+                <option key={p.valor} value={p.valor}>{p.rotulo}</option>
               ))}
             </Selecao>
 
             <Botao variante="sucesso" blocos onClick={() => aoMudarStatus(a, 'CONCLUIDO', pagamento)}>
-              ✅ Concluir e registrar no caixa
+              <Icone nome="confere" tam={16} /> Concluir e registrar no caixa
             </Botao>
 
             <div className="flex gap-2">
-              <Botao variante="contorno" blocos onClick={() => aoMudarStatus(a, 'FALTOU')}>🚫 Não veio</Botao>
+              <Botao variante="contorno" blocos onClick={() => aoMudarStatus(a, 'FALTOU')}><Icone nome="bloqueio" tam={14} /> Não veio</Botao>
               <Botao variante="perigo" blocos onClick={() => aoMudarStatus(a, 'CANCELADO')}>Cancelar</Botao>
             </div>
           </div>
@@ -294,10 +294,12 @@ function ModalDetalhe({ agendamento, aoFechar, aoMudarStatus }: {
   );
 }
 
-function Info({ rotulo, valor, extra }: { rotulo: string; valor: string; extra?: string }) {
+function Info({ rotulo, valor, extra, traco }: { rotulo: string; valor: string; extra?: string; traco?: string }) {
   return (
     <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-      <span className="text-xs uppercase tracking-wide text-zinc-500">{rotulo}</span>
+      <span className="versal flex items-center gap-2 text-zinc-500">
+        {traco && <Icone nome={traco} tam={15} />}{rotulo}
+      </span>
       <span className="min-w-0 text-right">
         <span className="block truncate text-sm text-zinc-100">{valor}</span>
         {extra && <span className="block text-xs text-zinc-500">{extra}</span>}
@@ -398,7 +400,7 @@ function ModalNovo({ aberto, aoFechar, data, barbeiros, servicos, aoCriar }: {
                   onClick={() => setForm({ ...form, hora: h })}
                   className={cx(
                     'rounded-lg border px-2.5 py-1 text-xs transition-colors',
-                    form.hora === h ? 'border-ouro-500 bg-ouro-500 text-carvao-950' : 'border-carvao-700 text-zinc-300'
+                    form.hora === h ? 'border-ouro-500 bg-ouro-500 text-carvao-950' : 'border-white/10 text-zinc-300'
                   )}
                 >
                   {h}

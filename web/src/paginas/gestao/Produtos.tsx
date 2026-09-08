@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../../lib/api';
 import { dinheiro } from '../../lib/formato';
-import { CATEGORIAS_PRODUTO, ICONES_DISPONIVEIS, icone } from '../../lib/icones';
+import { CATEGORIAS_PRODUTO, TRACOS_PRODUTO, Icone } from '../../lib/icones';
 import {
   Alternar, Aviso, Botao, Campo, Cartao, Carregando, Etiqueta,
   Modal, Selecao, Titulo, Vazio, cx
@@ -80,11 +80,11 @@ export function Produtos() {
       </div>
 
       <div className="mb-4">
-        <Campo placeholder="🔎 Buscar por nome, marca ou código..." value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <Campo placeholder="Buscar por nome, marca ou código..." value={busca} onChange={(e) => setBusca(e.target.value)} />
       </div>
 
       <div className="rolagem-fina -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
-        {[{ valor: 'TODOS', rotulo: 'Todos', emoji: '📦' }, ...CATEGORIAS_PRODUTO].map((c) => (
+        {[{ valor: 'TODOS', rotulo: 'Todos', traco: 'poste' }, ...CATEGORIAS_PRODUTO].map((c) => (
           <button
             key={c.valor}
             onClick={() => setCategoria(c.valor)}
@@ -92,10 +92,10 @@ export function Produtos() {
               'shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
               categoria === c.valor
                 ? 'border-ouro-500 bg-ouro-500/15 text-ouro-400'
-                : 'border-carvao-700 text-zinc-400 hover:border-carvao-600'
+                : 'border-white/10 text-zinc-400 hover:border-white/18'
             )}
           >
-            <span aria-hidden>{c.emoji}</span> {c.rotulo}
+            <Icone nome={c.traco} tam={15} /> {c.rotulo}
             <span className="ml-1 text-xs opacity-60">
               {c.valor === 'TODOS' ? produtos.length : produtos.filter((p) => p.categoria === c.valor).length}
             </span>
@@ -108,20 +108,20 @@ export function Produtos() {
       {carregando ? (
         <Carregando />
       ) : filtrados.length === 0 ? (
-        <Vazio emoji="📦" titulo="Nenhum produto encontrado"
+        <Vazio traco="caixa" titulo="Nenhum produto encontrado"
           acao={<Botao variante="ouro" onClick={() => setCriando(true)}>Cadastrar produto</Botao>} />
       ) : (
-        <Cartao className="divide-y divide-carvao-800">
+        <Cartao className="divide-y divide-white/8">
           {filtrados.map((p) => (
             <div key={p.id} className={cx('flex items-center gap-3 px-4 py-3', !p.ativo && 'opacity-50')}>
-              <span className="text-2xl" aria-hidden>{icone(p.icone)}</span>
+              <Icone nome={p.icone} tam={23} className="shrink-0 text-ouro-400" />
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="truncate text-sm font-medium text-zinc-100">{p.nome}</span>
                   {p.cortesia && (
                     <Etiqueta className="border-sky-500/30 bg-sky-500/10 text-sky-300">
-                      🥤 cortesia {p.cortesia_preco === 0 ? 'grátis' : dinheiro(p.cortesia_preco)}
+                      <Icone nome="refri" tam={12} /> cortesia {p.cortesia_preco === 0 ? 'grátis' : dinheiro(p.cortesia_preco)}
                     </Etiqueta>
                   )}
                   {!p.vendavel && <Etiqueta className="border-zinc-600 text-zinc-500">fora da loja</Etiqueta>}
@@ -241,10 +241,10 @@ function ModalProduto({ produto, aberto, aoFechar, aoSalvar }: {
 
         <div className="grid grid-cols-2 gap-3">
           <Selecao rotulo="Categoria" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
-            {CATEGORIAS_PRODUTO.map((c) => <option key={c.valor} value={c.valor}>{c.emoji} {c.rotulo}</option>)}
+            {CATEGORIAS_PRODUTO.map((c) => <option key={c.valor} value={c.valor}>{c.rotulo}</option>)}
           </Selecao>
           <Selecao rotulo="Ícone" value={form.icone} onChange={(e) => setForm({ ...form, icone: e.target.value })}>
-            {ICONES_DISPONIVEIS.map((i) => <option key={i} value={i}>{icone(i)} {i}</option>)}
+            {TRACOS_PRODUTO.map((i) => <option key={i} value={i}>{i}</option>)}
           </Selecao>
         </div>
 
@@ -335,15 +335,15 @@ function ModalEstoque({ produto, aoFechar, aoSalvar }: {
     <Modal aberto={!!produto} aoFechar={aoFechar} titulo={`Estoque · ${produto?.nome ?? ''}`}>
       {produto && (
         <form onSubmit={enviar} className="space-y-4">
-          <div className="flex items-center gap-4 rounded-xl border border-carvao-700 bg-carvao-850 px-4 py-3">
-            <span className="text-3xl" aria-hidden>{icone(produto.icone)}</span>
+          <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md px-4 py-3">
+            <Icone nome={produto.icone} tam={28} className="mt-0.5 shrink-0 text-ouro-400" />
             <div>
               <p className="text-xs uppercase tracking-wide text-zinc-500">Saldo atual</p>
               <p className="text-2xl font-bold text-zinc-50">{produto.estoque}</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 rounded-xl border border-carvao-700 bg-carvao-850 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md p-1">
             {(['entrada', 'saida'] as const).map((t) => (
               <button
                 key={t}
@@ -356,7 +356,7 @@ function ModalEstoque({ produto, aoFechar, aoSalvar }: {
                     : 'text-zinc-400'
                 )}
               >
-                {t === 'entrada' ? '↑ Entrada' : '↓ Saída'}
+                <span className="inline-flex items-center gap-1.5"><Icone nome={t === 'entrada' ? 'cima' : 'baixo'} tam={14} />{t === 'entrada' ? 'Entrada' : 'Saída'}</span>
               </button>
             ))}
           </div>

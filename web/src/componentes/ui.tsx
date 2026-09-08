@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Icone } from './Icone';
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 export function cx(...partes: Array<string | false | null | undefined>) {
@@ -10,12 +11,12 @@ export function cx(...partes: Array<string | false | null | undefined>) {
 type Variante = 'ouro' | 'escuro' | 'contorno' | 'fantasma' | 'perigo' | 'sucesso';
 
 const VARIANTES: Record<Variante, string> = {
-  ouro: 'bg-ouro-500 text-carvao-950 hover:bg-ouro-400 focus-visible:outline-ouro-400 font-semibold',
-  escuro: 'bg-carvao-700 text-zinc-100 hover:bg-carvao-600 focus-visible:outline-carvao-600',
-  contorno: 'border border-carvao-600 text-zinc-200 hover:bg-carvao-800 focus-visible:outline-carvao-600',
-  fantasma: 'text-zinc-300 hover:bg-carvao-800 hover:text-zinc-100 focus-visible:outline-carvao-600',
-  perigo: 'bg-rose-600 text-white hover:bg-rose-500 focus-visible:outline-rose-400',
-  sucesso: 'bg-emerald-600 text-white hover:bg-emerald-500 focus-visible:outline-emerald-400'
+  ouro: 'lamina bg-gradient-to-b from-ouro-400 to-ouro-500 text-carvao-950 font-semibold shadow-[0_10px_28px_-12px_rgba(201,162,74,.85)]',
+  escuro: 'border border-white/12 bg-white/[.07] text-zinc-100 backdrop-blur-md hover:bg-white/[.12]',
+  contorno: 'border border-white/12 text-zinc-200 backdrop-blur-md hover:border-white/25 hover:bg-white/[.07]',
+  fantasma: 'text-zinc-400 hover:bg-white/[.06] hover:text-zinc-100',
+  perigo: 'border border-rose-400/30 bg-rose-500/85 text-white hover:bg-rose-500',
+  sucesso: 'border border-emerald-400/30 bg-emerald-600/85 text-white hover:bg-emerald-600'
 };
 
 const TAMANHOS = {
@@ -57,15 +58,15 @@ export function Botao({
 
 function Rotulo({ children, obrigatorio }: { children: ReactNode; obrigatorio?: boolean }) {
   return (
-    <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-400">
+    <span className="versal mb-1.5 block text-zinc-400">
       {children}{obrigatorio && <span className="ml-0.5 text-ouro-500">*</span>}
     </span>
   );
 }
 
 const BASE_CAMPO =
-  'w-full rounded-xl border border-carvao-700 bg-carvao-850 px-3.5 py-2.5 text-sm text-zinc-100 ' +
-  'placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none disabled:opacity-50';
+  'w-full rounded-xl border border-white/10 bg-white/[.04] px-3.5 py-2.5 text-sm text-zinc-100 backdrop-blur-md ' +
+  'transition-colors placeholder:text-zinc-500 focus:border-ouro-500/70 focus:bg-white/[.07] focus:outline-none disabled:opacity-50';
 
 interface CampoProps extends InputHTMLAttributes<HTMLInputElement> {
   rotulo?: string;
@@ -144,7 +145,7 @@ export function Alternar({ ativo, aoMudar, rotulo, descricao }: {
       role="switch"
       aria-checked={ativo}
       onClick={() => aoMudar(!ativo)}
-      className="flex w-full items-center justify-between gap-4 rounded-xl border border-carvao-700 bg-carvao-850 px-3.5 py-3 text-left transition-colors hover:border-carvao-600"
+      className="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[.04] px-3.5 py-3 text-left backdrop-blur-md transition-colors hover:border-white/20"
     >
       <span className="min-w-0">
         <span className="block text-sm text-zinc-100">{rotulo}</span>
@@ -159,28 +160,24 @@ export function Alternar({ ativo, aoMudar, rotulo, descricao }: {
 
 // ------------------------------------------------------------------- blocos
 
-export function Cartao({ children, className, aoClicar }: { children: ReactNode; className?: string; aoClicar?: () => void }) {
+export function Cartao({ children, className, aoClicar, destaque }: {
+  children: ReactNode; className?: string; aoClicar?: () => void; destaque?: boolean;
+}) {
+  const base = cx('rounded-2xl', destaque ? 'vidro-latao' : 'vidro');
   if (aoClicar) {
     return (
-      <button
-        type="button"
-        onClick={aoClicar}
-        className={cx(
-          'w-full rounded-2xl border border-carvao-700 bg-carvao-850 text-left transition-colors',
-          'hover:border-ouro-500/50 hover:bg-carvao-800',
-          className
-        )}
-      >
+      <button type="button" onClick={aoClicar} className={cx(base, 'vidro-toque w-full text-left', className)}>
         {children}
       </button>
     );
   }
-  return <div className={cx('rounded-2xl border border-carvao-700 bg-carvao-850', className)}>{children}</div>;
+  return <div className={cx(base, className)}>{children}</div>;
 }
 
-export function Etiqueta({ children, className }: { children: ReactNode; className?: string }) {
+export function Etiqueta({ children, className, title }: { children: ReactNode; className?: string; title?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium', className)}>
+    <span title={title}
+      className={cx('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium', className)}>
       {children}
     </span>
   );
@@ -190,7 +187,7 @@ export function Titulo({ children, acao, descricao }: { children: ReactNode; aca
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-50">{children}</h1>
+        <h1 className="serifa text-4xl leading-none tracking-tight text-zinc-50">{children}</h1>
         {descricao && <p className="mt-1 text-sm text-zinc-400">{descricao}</p>}
       </div>
       {acao}
@@ -198,12 +195,14 @@ export function Titulo({ children, acao, descricao }: { children: ReactNode; aca
   );
 }
 
-export function Vazio({ emoji = '🫙', titulo, descricao, acao }: {
-  emoji?: string; titulo: string; descricao?: string; acao?: ReactNode;
+export function Vazio({ traco = 'vazio', titulo, descricao, acao }: {
+  traco?: string; titulo: string; descricao?: string; acao?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-carvao-700 px-6 py-14 text-center">
-      <span className="mb-3 text-4xl" aria-hidden>{emoji}</span>
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center">
+      <span className="vidro-leve mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-aco-400">
+        <Icone nome={traco} tam={26} />
+      </span>
       <p className="font-medium text-zinc-200">{titulo}</p>
       {descricao && <p className="mt-1 max-w-sm text-sm text-zinc-500">{descricao}</p>}
       {acao && <div className="mt-5">{acao}</div>}
@@ -267,19 +266,19 @@ export function Modal({ aberto, aoFechar, titulo, children, largura = 'max-w-lg'
         aria-modal="true"
         aria-label={titulo}
         className={cx(
-          'surgir rolagem-fina max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-carvao-700',
-          'bg-carvao-900 shadow-2xl outline-none sm:rounded-2xl',
+          'surgir rolagem-fina max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-white/12',
+          'bg-[#0d1014]/85 shadow-2xl outline-none backdrop-blur-2xl sm:rounded-2xl',
           largura
         )}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-carvao-800 bg-carvao-900/95 px-5 py-4 backdrop-blur">
-          <h2 className="text-lg font-semibold text-zinc-50">{titulo}</h2>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/8 bg-[#0d1014]/80 px-5 py-4 backdrop-blur-xl">
+          <h2 className="serifa text-xl text-zinc-50">{titulo}</h2>
           <button
             onClick={aoFechar}
             aria-label="Fechar"
-            className="rounded-lg px-2 py-1 text-xl leading-none text-zinc-500 transition-colors hover:bg-carvao-800 hover:text-zinc-200"
+            className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-white/10 hover:text-zinc-200"
           >
-            ×
+            <Icone nome="fecha" tam={17} />
           </button>
         </div>
         <div className="px-5 py-5">{children}</div>
@@ -291,15 +290,21 @@ export function Modal({ aberto, aoFechar, titulo, children, largura = 'max-w-lg'
 export function Avatar({ nome, foto, cor, tamanho = 'md' }: {
   nome: string; foto?: string | null; cor?: string; tamanho?: 'sm' | 'md' | 'lg';
 }) {
-  const dim = { sm: 'h-8 w-8 text-sm', md: 'h-11 w-11 text-lg', lg: 'h-16 w-16 text-2xl' }[tamanho];
+  const dim = { sm: 'h-8 w-8', md: 'h-11 w-11', lg: 'h-16 w-16' }[tamanho];
+  const tam = { sm: 15, md: 20, lg: 28 }[tamanho];
   const sigla = nome.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('');
   return (
     <span
-      className={cx('inline-flex shrink-0 items-center justify-center rounded-full border-2 font-semibold', dim)}
-      style={{ borderColor: cor || '#3a414d', backgroundColor: `${cor || '#3a414d'}22`, color: cor || '#e4e4e7' }}
+      className={cx('relative inline-flex shrink-0 items-center justify-center rounded-full backdrop-blur-md', dim)}
+      style={{
+        border: `1px solid ${cor || '#39414d'}66`,
+        background: `radial-gradient(120% 120% at 30% 0%, ${cor || '#39414d'}2e, rgba(255,255,255,.03))`,
+        boxShadow: `inset 0 1px 0 ${cor || '#39414d'}55`,
+        color: cor || '#d3dae4'
+      }}
       aria-hidden
     >
-      {foto || sigla}
+      {foto ? <Icone nome={foto} tam={tam} /> : <span className="text-xs font-semibold tracking-wide">{sigla}</span>}
     </span>
   );
 }

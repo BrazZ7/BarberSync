@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/auth';
 import { useConfig } from '../../lib/useConfig';
 import { telefoneBR } from '../../lib/formato';
 import { Avatar, Aviso, Botao, Campo, Cartao } from '../../componentes/ui';
+import { Icone } from '../../componentes/Icone';
 import type { Usuario } from '../../lib/tipos';
 
 export function Perfil() {
@@ -67,13 +68,13 @@ export function Perfil() {
         <Link to="/gestao" className="mb-6 block">
           <Cartao className="flex items-center justify-between p-4 transition-colors hover:border-ouro-500/50">
             <span className="flex items-center gap-3">
-              <span className="text-2xl" aria-hidden>📊</span>
+              <Icone nome="grafico" tam={22} className="text-ouro-400" />
               <span>
                 <span className="block font-medium text-zinc-100">Área de gestão</span>
                 <span className="block text-xs text-zinc-500">Agenda, produtos, relatórios e ajustes</span>
               </span>
             </span>
-            <span className="text-ouro-400">→</span>
+            <Icone nome="direita" tam={16} className="text-ouro-400" />
           </Cartao>
         </Link>
       )}

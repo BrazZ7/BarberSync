@@ -63,7 +63,7 @@ export function Clientes() {
       </div>
 
       <div className="mb-4">
-        <Campo placeholder="🔎 Buscar por nome ou telefone..." value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <Campo placeholder="Buscar por nome ou telefone..." value={busca} onChange={(e) => setBusca(e.target.value)} />
       </div>
 
       <Aviso>{erro}</Aviso>
@@ -71,15 +71,15 @@ export function Clientes() {
       {carregando ? (
         <Carregando />
       ) : clientes.length === 0 ? (
-        <Vazio emoji="👥" titulo="Nenhum cliente encontrado"
+        <Vazio traco="pessoas" titulo="Nenhum cliente encontrado"
           descricao="Clientes aparecem aqui assim que criam conta no app." />
       ) : (
-        <Cartao className="divide-y divide-carvao-800">
+        <Cartao className="divide-y divide-white/8">
           {clientes.map((c) => (
             <button
               key={c.id}
               onClick={() => abrir(c.id)}
-              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-carvao-800"
+              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[.07]"
             >
               <Avatar nome={c.nome} cor="#3a414d" tamanho="sm" />
               <div className="min-w-0 flex-1">
@@ -153,7 +153,7 @@ function ModalCliente({ cliente, aoFechar, aoSalvar }: {
         </div>
 
         <p className="text-sm text-zinc-400">
-          📞 {telefoneBR(cliente.telefone)}{cliente.email && ` · ✉️ ${cliente.email}`}
+          {telefoneBR(cliente.telefone)}{cliente.email && ` · ${cliente.email}`}
         </p>
 
         <div>
@@ -165,7 +165,7 @@ function ModalCliente({ cliente, aoFechar, aoSalvar }: {
             onChange={(e) => setObservacoes(e.target.value)}
             rows={3}
             placeholder="Preferência de corte, alergia, como gosta da barba..."
-            className="w-full rounded-xl border border-carvao-700 bg-carvao-850 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ouro-500 focus:outline-none"
           />
           <div className="mt-2 flex items-center gap-3">
             <Botao variante="contorno" tamanho="sm" carregando={salvando} onClick={salvar}>Salvar anotação</Botao>
@@ -178,7 +178,7 @@ function ModalCliente({ cliente, aoFechar, aoSalvar }: {
           {cliente.agendamentos.length === 0 ? (
             <p className="text-sm text-zinc-600">Nenhum atendimento registrado.</p>
           ) : (
-            <Cartao className="rolagem-fina max-h-64 divide-y divide-carvao-800 overflow-y-auto">
+            <Cartao className="rolagem-fina max-h-64 divide-y divide-white/8 overflow-y-auto">
               {cliente.agendamentos.map((a) => {
                 const st = STATUS_AGENDAMENTO[a.status];
                 return (
@@ -189,7 +189,7 @@ function ModalCliente({ cliente, aoFechar, aoSalvar }: {
                     <span className="min-w-0 flex-1 truncate text-sm text-zinc-200">{a.servico_nome}</span>
                     <span className="hidden shrink-0 text-xs text-zinc-500 sm:block">{a.barbeiro_nome}</span>
                     <span className="shrink-0 text-sm text-zinc-300">{dinheiro(a.preco)}</span>
-                    <Etiqueta className={cx('shrink-0', st.classe)}>{st.emoji}</Etiqueta>
+                    <Etiqueta className={cx('shrink-0', st.classe)} title={st.rotulo}><span className={cx('h-1.5 w-1.5 rounded-full', st.ponto)} /></Etiqueta>
                   </div>
                 );
               })}
@@ -200,7 +200,7 @@ function ModalCliente({ cliente, aoFechar, aoSalvar }: {
         {cliente.pedidos.length > 0 && (
           <div>
             <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">Compras</h3>
-            <Cartao className="divide-y divide-carvao-800">
+            <Cartao className="divide-y divide-white/8">
               {cliente.pedidos.slice(0, 5).map((p) => (
                 <div key={p.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                   <span className="text-xs text-zinc-500">#{p.id}</span>

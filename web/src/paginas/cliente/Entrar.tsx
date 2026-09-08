@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../lib/auth';
 import { Aviso, Botao, Campo, cx } from '../../componentes/ui';
+import { Poste } from '../../componentes/Icone';
 import { telefoneBR } from '../../lib/formato';
 
 export function Entrar() {
@@ -44,7 +45,7 @@ export function Entrar() {
   return (
     <div className="mx-auto max-w-md py-6">
       <div className="mb-7 text-center">
-        <span className="text-5xl" aria-hidden>💈</span>
+        <Poste vertical className="mx-auto h-16 w-3.5" />
         <h1 className="mt-3 text-2xl font-bold text-zinc-50">
           {modo === 'entrar' ? 'Bem-vindo de volta' : 'Criar minha conta'}
         </h1>
@@ -55,7 +56,7 @@ export function Entrar() {
         </p>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-carvao-700 bg-carvao-850 p-1">
+      <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[.04] backdrop-blur-md p-1">
         {(['entrar', 'criar'] as const).map((m) => (
           <button
             key={m}
@@ -122,7 +123,7 @@ export function Entrar() {
         </Botao>
       </form>
 
-      <div className="mt-8 rounded-2xl border border-carvao-700 bg-carvao-850 p-4 text-xs text-zinc-500">
+      <div className="mt-8 rounded-2xl border border-white/10 bg-white/[.04] backdrop-blur-md p-4 text-xs text-zinc-500">
         <p className="mb-2 font-medium uppercase tracking-wide text-zinc-400">Acessos de demonstração</p>
         <ul className="space-y-1">
           <li><b className="text-zinc-300">Dono:</b> 11999990000 · admin123</li>

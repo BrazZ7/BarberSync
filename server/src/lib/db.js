@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS barbeiros (
   nome         TEXT    NOT NULL,
   apelido      TEXT,
   bio          TEXT,
-  foto         TEXT,                                  -- emoji ou URL
+  foto         TEXT,                                  -- chave do traco desenhado no front
   cor          TEXT    NOT NULL DEFAULT '#c9a227',    -- cor de identificacao na agenda
   comissao_pct REAL    NOT NULL DEFAULT 50,
   ativo        INTEGER NOT NULL DEFAULT 1,
@@ -196,6 +196,7 @@ export function setConfig(patch) {
 export const DEFAULT_CONFIG = {
   nome: 'BarberSync',
   slogan: 'Sua barbearia no controle',
+  logo: '',                        // endereco da imagem da logo (vazio = espaco reservado)
   endereco: 'Rua das Tesouras, 120 - Centro',
   telefone: '(11) 99999-0000',
   instagram: '@barbersync',
