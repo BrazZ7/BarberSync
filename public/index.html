@@ -35,11 +35,32 @@ main{animation:e .28s ease-out}@keyframes e{from{opacity:0;transform:translateY(
 .neon .ir{margin-left:auto}.neon .il{margin-right:auto}
 .lk{min-height:48px;padding:0 10px;color:#cfd8de;font-weight:500;text-align:center}.lk:hover{color:var(--az)}
 /* início */
-.heroi{position:relative;margin-bottom:-34px}.heroi img{width:100%;aspect-ratio:941/900;object-position:50% 0;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
-.heroi::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(5,9,12,.75),transparent)}
-.heroi+.corpo{position:relative;gap:22px}.ini h1{text-align:center;font-size:clamp(31px,9.2vw,42px);background:linear-gradient(#fff 30%,#a5b0b8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
-.topo.sobre{position:absolute;left:0;right:0;top:0}
-.ini .neon{border-radius:40px;width:86%;margin:auto}
+.sala{position:relative;aspect-ratio:1080/1630;overflow:hidden;transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .55s ease-in}
+.sala>img{position:absolute;inset:0;width:100%;height:auto;transform-origin:50% 32%}
+.sala::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#060a0e 66%);pointer-events:none}
+.sala.vai{transform:scale(2.3);opacity:0}
+.placa{position:absolute;left:0;right:0;top:29.450%;transform:translateY(-50%);display:grid;justify-items:center;gap:20px;pointer-events:none}.placa .logo svg{height:32px;width:44px}
+.placa h1{font-size:clamp(14px,4.1vw,17px);font-weight:500;line-height:1.3;letter-spacing:0;color:#dbe6ec}
+.cad{position:absolute;z-index:1;top:44.600%;bottom:0;width:48.300%;text-align:center;-webkit-tap-highlight-color:transparent}.cad.e{left:1.200%}.cad.d{right:1.200%}
+.cad img{position:absolute;left:0;top:2.500%;width:100%;transition:filter .3s,transform .3s;filter:drop-shadow(0 0 13px rgba(47,196,255,.5))}.cad.e img{transform:scaleX(-1)}
+.cad.oc img{filter:brightness(.42) saturate(.5)}.cad.fe img{filter:brightness(.72)}
+.cad:active img{transform:scale(.97)}.cad.e:active img{transform:scale(-.97,.97)}
+.cad span{position:absolute;left:3px;right:3px;bottom:0;display:grid;gap:3px;padding:10px 4px 11px;border-radius:16px;border:1px solid var(--bd);background:rgba(9,15,20,.9);line-height:1.2}
+.cad.li span{border-color:var(--az);box-shadow:0 0 16px rgba(47,196,255,.4)}.cad b{font-size:19px;font-weight:600}.cad em{font-style:normal;font-size:15px;font-weight:600;color:var(--az)}.cad em::before{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;margin-right:7px;background:currentColor;box-shadow:0 0 9px currentColor}
+.cad.oc em{color:#ffc46b}.cad.fe em{color:var(--sb)}.cad small{font-size:14px;color:#cbd4da}
+/* porta de entrada */
+#porta{position:fixed;z-index:20;inset:0;margin:auto;width:100%;max-width:520px;overflow:hidden;cursor:pointer}
+#porta i{position:absolute;top:0;bottom:0;width:50%;background:url(img/porta.jpg) 0 0/200% auto #070b0f;border:solid #0b0f12;border-width:12px 7px;box-shadow:inset 0 0 0 1px rgba(190,215,230,.28),0 0 40px #000}
+#porta i+i{right:0;background-position:100% 0}
+#porta i::after{content:"";position:absolute;top:36%;height:28%;width:11px;right:15px;border-radius:6px;background:linear-gradient(90deg,#4d565c,#e4ebef 40%,#79858c 70%,#30383d);box-shadow:0 0 12px rgba(0,0,0,.8)}#porta i+i::after{right:auto;left:15px}
+#porta.abre{animation:perto 1.7s .25s cubic-bezier(.5,0,.4,1) both;pointer-events:none}#porta.abre i{animation:pe 1.5s .25s cubic-bezier(.6,0,.3,1) both}#porta.abre i+i{animation-name:pd}
+@keyframes perto{to{transform:scale(1.3)}}@keyframes pe{to{transform:translateX(-103%)}}@keyframes pd{to{transform:translateX(103%)}}
+.entra .sala>img{animation:fundo 2s cubic-bezier(.3,0,.2,1) both}.entra .placa{animation:fundo 2s cubic-bezier(.3,0,.2,1) both}.entra .cad{animation:chega 2s cubic-bezier(.3,0,.2,1) both}.entra .cad.e{transform-origin:100% -30%}.entra .cad.d{transform-origin:0 -30%}.entra .cad span{animation:e .4s 1.7s both}
+.espera .sala *{animation-play-state:paused!important}
+@keyframes fundo{from{scale:.92}}@keyframes chega{from{transform:scale(.68)}}
+.ini .corpo{padding-top:16px}
+.topo.sobre{position:absolute;left:0;right:0;top:0}.sobre .logo{visibility:hidden}
+.ini .neon{border-radius:40px}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cat{overflow:hidden;display:block}.cat img{width:100%;aspect-ratio:1/.8;margin-bottom:-18px}
 .cat span{position:relative;display:flex;align-items:center;gap:9px;min-height:58px;padding:0 13px;font-weight:600;font-size:17px;background:linear-gradient(120deg,#263139,#10181d);border-top:1px solid var(--bd);clip-path:polygon(0 14px,0 100%,100% 100%,100% 0,74% 0,64% 14px)}
@@ -119,6 +140,8 @@ const cabe=(p,d,i,f,ex=[])=>i>=S.abre&&f<=S.fecha&&![...ocup(p,d),...ex.filter(x
 const quem=(d,i)=>(S.r.prof==='livre'?PS:[S.r.prof]).find(p=>!(d===hoje()&&i<=real())&&cabe(p,d,i,i+S.sv[S.r.serv].d));
 const grade=()=>{const r=[];for(let i=S.abre;i<S.fecha;i+=30)r.push(i);return r},livres=d=>grade().filter(i=>quem(d,i));
 function espera(){const n=agora(),ex=[];return S.fila.map(f=>{const du=S.sv[f.serv].d;for(let i=n;i+du<=S.fecha;i+=5)for(const p of PS)if(cabe(p,hoje(),i,i+du,ex)){ex.push({prof:p,ini:i,fim:i+du});return{...f,vez:i-n,com:p}}return{...f,vez:null}})}
+const prox=k=>{const a=S.r.prof;S.r.prof=k;let r=null;for(let i=0;i<21&&!r;i++){const d=iso(dia(i)),h=livres(d)[0];if(h!=null)r={d,h}}S.r.prof=a;return r};
+const estado=p=>{const n=real(),x=prox(p),s=x?'Vaga '+quando(x.d).toLowerCase()+', '+hm(x.h):'Sem vaga aberta';return n<S.abre||n>=S.fecha?{c:'fe',t:'Fechado agora',s}:ocup(p,hoje()).some(a=>a.ini<=n&&a.fim>n)?{c:'oc',t:'Atendendo',s}:{c:'li',t:'Livre agora',s}};
 const av=p=>PROF[p]?PROF[p].foto?`<img class="av" src="${PROF[p].foto}" alt="${PROF[p].nome}">`:`<span class="av" aria-hidden="true">${PROF[p].nome[0]}</span>`:`<span class="av">${ic('gente')}</span>`;
 const topo=(x='')=>`<div class="topo ${x}"><button class="ib" data-a="menu" aria-label="Menu">${ic('menu')}</button>${logo}<button class="ib" data-a="aviso" aria-label="Meu horário">${ic('sino')}${meu()?'<i></i>':''}</button></div>`;
 const cena=(t,c)=>`<div class="cena"><img src="${IMG}agenda.jpg" alt="">${topo()}<h1>${t}</h1></div>`;
@@ -126,7 +149,7 @@ const ped=()=>qtd(S.sac)?`<button class="neon" data-a="ir" data-v="${meu()?'junt
 const add=k=>S.sac[k]?`<div class="passo"><button data-a="tira" data-v="${k}" aria-label="Tirar ${it(k).nome}">&minus;</button><b class="n">${S.sac[k]}</b><button data-a="poe" data-v="${k}" aria-label="Pôr mais ${it(k).nome}" ${S.sac[k]<es(k).q?'':'disabled'}>+</button></div>`:`<button class="mais" data-a="poe" data-v="${k}" aria-label="Pôr ${it(k).nome} no pedido" ${es(k).q>0?'':'disabled'}>${ic('mais')}</button>`;
 const turno=i=>i<720?'Manhã':i<1080?'Tarde':'Noite';
 const T={
- ini:()=>`<div class="ini"><div class="heroi"><img src="${IMG}sala.jpg" alt="Cadeira de barbeiro numa sala escura com luz neon azul">${topo('sobre')}</div><div class="corpo"><h1>Seu próximo corte</h1><button class="neon" data-a="ir" data-v="age">${ic('cal','il')}Agendar horário${ic('seta','ir')}</button><div class="dois">${[['beb','Bebidas','drink','copo'],['loja','Produtos','creme','frasco']].map(([v,n,f,i])=>`<button class="vd cat" data-a="ir" data-v="${v}"><img src="${IMG}${f}.jpg" alt=""><span>${ic(i)}${n}${ic('seta')}</span></button>`).join('')}</div></div></div>`,
+ ini:()=>`<div class="ini"><div class="sala"><img src="${IMG}salao.jpg" alt="">${topo('sobre')}<div class="placa">${logo}<h1>Escolha sua cadeira</h1></div>${PS.map((p,i)=>{const e=estado(p);return`<button class="cad ${i?'d':'e'} ${e.c}" data-a="senta" data-v="${p}"><img src="${IMG}cadeira.webp" alt=""><span><b>${PROF[p].nome}</b><em>${e.t}</em><small>${e.s}</small></span></button>`}).join('')}</div><div class="corpo"><button class="neon" data-a="senta" data-v="livre">${ic('cal')}Primeiro horário livre${ic('seta')}</button><div class="dois">${[['beb','Bebidas','drink','copo'],['loja','Produtos','creme','frasco']].map(([v,n,f,i])=>`<button class="vd cat" data-a="ir" data-v="${v}"><img src="${IMG}${f}.jpg" alt=""><span>${ic(i)}${n}${ic('seta')}</span></button>`).join('')}</div></div></div>`,
  age:()=>{const r=S.r,m=meu();if(m&&!r.troca)return T.feito(m);
   const l=livres(r.dia);if(r.hora!=null&&!l.includes(r.hora))r.hora=null;const tn=[...new Set(grade().map(turno))];if(!r.tur||!tn.includes(r.tur)||(!r.fixo&&!l.some(i=>turno(i)===r.tur)))r.tur=l.length?turno(l[0]):tn[0];
   return cena('Agendar horário')+`<div class="corpo"><button class="vd esc on" data-a="servs">${ic('tes','az')}<div><small>Serviço</small><b>${sv(r.serv).nome}</b></div><span class="sb">${S.sv[r.serv].p==null?dur(S.sv[r.serv].d):valeS(r.serv)}</span>${ic('baixo')}</button><button class="vd esc" data-a="profs">${av(r.prof)}<div><small>Barbeiro</small><b>${PROF[r.prof]?.nome||'Primeiro disponível'}</b></div>${ic('baixo')}</button>
@@ -146,7 +169,7 @@ const T={
  est:()=>cena('Preços e estoque')+`<div class="corpo"><section class="vd sec"><h3>Produtos e bebidas</h3><div class="edt sb"><span></span><span>Preço</span><span>Estoque</span></div>${ITENS.map(i=>`<div class="edt"><div>${i.nome}<label class="ok" style="font-size:14px;margin-top:5px"><input id="b-${i.id}" type="checkbox" data-e="b" data-v="${i.id}" ${es(i.id).b?'checked':''}>Cortesia</label></div><input id="p-${i.id}" type="number" inputmode="decimal" min="0" data-e="p" data-v="${i.id}" value="${es(i.id).p??''}" placeholder="R$" aria-label="Preço de ${i.nome}"><input id="q-${i.id}" type="number" inputmode="numeric" min="0" data-e="q" data-v="${i.id}" value="${es(i.id).q}" aria-label="Estoque de ${i.nome}"></div>`).join('')}</section><section class="vd sec"><h3>Serviços</h3><div class="edt sb"><span></span><span>Preço</span><span>Minutos</span></div>${SERV.map(s=>`<div class="edt"><span>${s.nome}</span><input id="sp-${s.id}" type="number" inputmode="decimal" min="0" data-s="p" data-v="${s.id}" value="${S.sv[s.id].p??''}" placeholder="R$" aria-label="Preço de ${s.nome}"><input id="sd-${s.id}" type="number" inputmode="numeric" min="5" step="5" data-s="d" data-v="${s.id}" value="${S.sv[s.id].d}" aria-label="Minutos de ${s.nome}"></div>`).join('')}</section><section class="vd sec"><h3>Funcionamento</h3><div class="dois"><label>Abre<input id="abre" type="time" value="${hm(S.abre)}"></label><label>Fecha<input id="fecha" type="time" value="${hm(S.fecha)}"></label></div></section><button class="lk" data-a="zera">Restaurar exemplo</button></div>`};
 const tkt=(s,p,d,h)=>`<div class="vd tkt">${av(p)}<div><h2>${sv(s).nome}</h2><p>${ic('gente')}${PROF[p]?.nome||''}</p><p class="n">${ic('cal')}${quando(d)}, ${hm(h)}</p></div></div>`;
 const NV={cli:[['ini','casa','Início'],['age','cal','Agenda'],['beb','copo','Bebidas'],['loja','bolsa','Loja']],eq:[['cads','cad','Cadeiras'],['fila','gente','Fila'],['cxa','caixa','Caixa'],['est','frasco','Estoque']]};
-let ultima='';
+let ultima='';const calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function pinta(){const y=scrollY,dx=$('.dias')?.scrollLeft,m=$('#t');if(!T[S.tela])S.tela='ini';m.innerHTML=T[S.tela]();if(ultima!==S.tela){m.style.animation='none';m.offsetWidth;m.style.animation='';scrollTo(0,0)}else scrollTo(0,y);if(dx&&$('.dias'))$('.dias').scrollLeft=dx;ultima=S.tela;
   $('#n').innerHTML=NV[S.eq?'eq':'cli'].map(([k,i,n])=>`<button data-a="ir" data-v="${k}" class="${k===S.tela||k==='age'&&S.tela==='conf'?'on':''}" ${k===S.tela?'aria-current="page"':''}>${ic(i)}${n}${k==='loja'&&qtd(S.sac)?`<i>${qtd(S.sac)}</i>`:''}</button>`).join('')}
 const D=$('#d'),folha=h=>{D.innerHTML=h;if(!D.open)D.showModal()};
@@ -158,7 +181,8 @@ const A={
  ir:v=>{if(v==='junta')return A.junta();if(D.open)D.close();S.tela=v},tur:v=>{S.r.tur=v;S.r.fixo=true},dia:v=>{S.r.dia=v;S.r.hora=null;S.r.fixo=false},hora:v=>{S.r.hora=+v},fil:v=>{S.fil=v},
  poe:v=>{if((S.sac[v]||0)<es(v).q)S.sac[v]=(S.sac[v]||0)+1},tira:v=>{if(--S.sac[v]<1)delete S.sac[v]},
  servs:()=>{folha('<h2>Serviço</h2>'+esco(SERV.map(s=>[s.id,s.nome,dur(S.sv[s.id].d)+(S.sv[s.id].p!=null?', '+din(S.sv[s.id].p):'')]),'serv',S.r.serv));return 1},serv:v=>{S.r.serv=v;D.close()},
- profs:()=>{const a=S.r.prof,l=['livre',...PS].map(k=>{S.r.prof=k;let x='sem vaga';for(let i=0;i<21;i++){const d=iso(dia(i)),h=livres(d)[0];if(h!=null){x=quando(d)+', '+hm(h);break}}return[k,PROF[k]?.nome||'Primeiro disponível',x,av(k)]});S.r.prof=a;folha('<h2>Barbeiro</h2>'+esco(l,'prof',a));return 1},prof:v=>{S.r.prof=v;D.close()},
+ profs:()=>{const a=S.r.prof,l=['livre',...PS].map(k=>{const y=prox(k),x=y?quando(y.d)+', '+hm(y.h):'sem vaga';return[k,PROF[k]?.nome||'Primeiro disponível',x,av(k)]});folha('<h2>Barbeiro</h2>'+esco(l,'prof',a));return 1},prof:v=>{S.r.prof=v;D.close()},
+ senta:v=>{const r=S.r,x=prox(v),s=$('.sala'),vai=()=>{S.tela='age';salva();pinta()};if(!(meu()&&!r.troca)){r.prof=v;r.hora=null;r.fixo=false;if(x)r.dia=x.d}if(calmo())return vai(),1;if(s.classList.contains('vai'))return 1;s.style.transformOrigin=v===PS[0]?'22% 68%':v===PS[1]?'78% 68%':'50% 60%';s.classList.add('vai');setTimeout(vai,480);return 1},
  dados:()=>{msg='';dados();return 1},
  confirma:()=>{const r=S.r,t=r.tel.replace(/\D/g,''),p=quem(r.dia,r.hora);msg=r.nome.trim().length<2?'Escreva o seu nome.':t.length<10||t.length>13?'Confira o WhatsApp e o DDD.':!r.ok?'Marque a autorização para guardar o horário.':!p?'Este horário acabou de ser ocupado. Escolha outro.':'';if(msg){dados();return 1}
   if(r.troca){const v=S.ag.find(a=>a.id===r.troca);if(v){v.st='cancelado';mexe(v.itens,1)}r.troca=null}
@@ -181,6 +205,10 @@ document.addEventListener('change',e=>{const t=e.target,v=t.value===''?null:Math
   if((t.id==='abre'||t.id==='fecha')&&t.value){const[a,b]=t.value.split(':'),n={abre:S.abre,fecha:S.fecha,[t.id]:Math.round((a*60+ +b)/30)*30};if(n.fecha-n.abre>=240)Object.assign(S,n);t.value=hm(S[t.id])}salva()});
 const h=location.hash.slice(1);if(sv(h)){S.eq=false;S.tela='age';S.r.serv=h}
 pinta();
+if(S.tela==='ini'&&!calmo()){const b=document.body,o=document.createElement('div');o.id='porta';o.setAttribute('aria-hidden','true');o.innerHTML='<i></i><i></i>';b.append(o);b.classList.add('entra','espera');
+  const fim=()=>{o.remove();b.classList.remove('entra','espera')},abre=()=>{if(o.className)return;o.className='abre';b.classList.remove('espera');setTimeout(fim,2150)};o.onclick=fim;
+  Promise.all(['salao.jpg','cadeira.webp','porta.jpg'].map(n=>{const i=new Image;i.src=IMG+n;return i.decode().catch(()=>{})})).then(()=>setTimeout(abre,250));setTimeout(abre,3000)}
+setInterval(()=>{if(S.tela==='ini'&&!D.open&&!$('#porta')&&!$('.sala.vai'))pinta()},30000);
 }
 </script>
 </body>
